@@ -2,6 +2,9 @@ import cdsapi
 
 # INSERT SOME CODE TO GRAB YEAR, MONTH, AND AREA FROM USER INPUT
 
+#note: api key needed, in $HOME/.cdsapi file...
+# perhaps we set up an environment variable with the api key in it?
+
 dataset = "satellite-precipitation"
 request = {
     "variable": "all",
@@ -17,6 +20,6 @@ request = {
     "area": [90, -180, -90, 180]
 }
 
-client = cdsapi.Client()
+client = cdsapi.Client(url="https://cds.climate.copernicus.eu/api",key="84d590ca-6c13-47f4-9154-72d62e968ef6")
 target = "precip_download.zip"
 client.retrieve(dataset, request,target).download()
