@@ -62,5 +62,8 @@ photo_id = soup.find('div', class_='image-gallery-image')
 for link in soup.find_all('a'):
     print(link.get('href'))
 
-# seeeeems like beautiful soup is not working... maybe we go with selenium instead?
+# seeeeems like beautiful soup is not working... maybe we go with selenium instead? also not working
+# it seems like we cannot webscrape arghhhhhhhhhhhhhhhh b/c it verifies we are human.
+
 # or we can just download another HUGE metadata file :////
+# the photos metadata file will be 1.5 times the size of the observation metadata. (50 GB!!!)
