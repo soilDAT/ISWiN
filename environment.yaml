@@ -13,3 +13,4 @@ dependencies:
   - torch
   - cdsapi
   - awscli
+  - pyinaturalist

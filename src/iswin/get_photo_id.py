@@ -51,4 +51,4 @@ for i in range(num_page):
 
 # this script now successfully gets a dataframe of photo IDs from a given location range and year list!
 
-print(id_list)
+print(id_list) # perhaps we should save this dataframe in a folder or something?
