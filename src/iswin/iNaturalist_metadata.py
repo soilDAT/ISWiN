@@ -67,3 +67,6 @@ for link in soup.find_all('a'):
 
 # or we can just download another HUGE metadata file :////
 # the photos metadata file will be 1.5 times the size of the observation metadata. (50 GB!!!)
+
+
+##### THIS MAY ALL BE OBSOLETE B/C WE PROBABLY OUGHT TO USE THE INATURALIST API INSTEAD!
