@@ -8,8 +8,9 @@ dir_str = os.getenv('HOME') + "/iNat_photos_" + dt_str # unique directory to sav
 
 os.mkdir(dir_str) # make directory for photos
 
-# format of aws s3://inaturalist-open-data/photos/[photo_id]/medium.[extension]
+print(str(len(id_list)) + ' photos to download. setting up directory at ' + dir_str + '...')
 
+# format of aws photo paths is: s3://inaturalist-open-data/photos/[photo_id]/medium.[extension]
 
 # from the dataframe, get a textfile with exact commands to grab each photo
 os.system("touch " + dir_str + "/photo_list.txt") # make a txt file of commands
