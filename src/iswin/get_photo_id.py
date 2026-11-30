@@ -24,7 +24,7 @@ num_page = int(np.ceil(result_num / 50)) # get total number of pages
 print('fetched observations. total number: ' + str(result_num))
 
 # make an array that collects all the IDs.
-id_list = pd.DataFrame(columns = ['obs_id','photo_id'])
+id_list = pd.DataFrame(columns = ['obs_id','photo_id','extension'])
 
 print('putting photo IDs into list...')
 
@@ -45,8 +45,9 @@ for i in range(num_page):
     if n_obs > 50: n_obs = 50
 
     for j in range(n_obs):
-        id_list.loc[50*i + j] = [myobs[j].id, myobs[j].photos[0].id]
-    
+        id_list.loc[50*i + j] = [myobs[j].id, myobs[j].photos[0].id, myobs[j].photos[0].url.rsplit('.',1)[-1]]
+        # assigns next row of id_list to obs_id, photo_id, and photo file extension
+
     print('page ' + str(i+1) + ' done.')
 
 # this script now successfully gets a dataframe of photo IDs from a given location range and year list!
