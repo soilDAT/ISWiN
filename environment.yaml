@@ -11,6 +11,8 @@ dependencies:
 - pytest
 - parallel
 - ruff
+- pandas
+- datetime
 - pip:
   - torch
   - cdsapi
