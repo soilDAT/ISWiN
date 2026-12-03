@@ -10,6 +10,7 @@ dependencies:
 - scikit-learn
 - pytest
 - parallel
+- ruff
 - pip:
   - torch
   - cdsapi
