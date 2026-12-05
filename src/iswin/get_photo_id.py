@@ -1,57 +1,89 @@
+""" get IDs for a subset of the open iNaturalist dataset according to
+latitude, longitude, and time period of interest."""
+
 import numpy as np
 import pandas as pd
 from pyinaturalist import *
-client = iNatClient()
 
-# these are placeholder names
-latitude_range = [30,31]
-longitude_range = [-100, -99]
-Yr_list = [2011,2012]
+def get_photo_id(latitude_range,longitude_range,Yr_list):
+    """ get IDs for a subset of the open iNaturalist dataset according to
+    latitude, longitude, and time period of interest.
 
-response = get_observations(
-       nelat= latitude_range[1],
-    nelng= longitude_range[1],
-    swlat= latitude_range[0],
-    swlng= longitude_range[0],
-    year=Yr_list,
-    photo_license=['CC0','CC-BY-NC'],
-    only_id = 1,
-    per_page = 50) 
+    takes in the spatial and temporal range to subset over, and returns a
+    pandas array containing observation id number, photo id number, and photo file extension
 
-result_num = response["total_results"]
-num_page = int(np.ceil(result_num / 50)) # get total number of pages
+    Parameters
+    ----------
+    latitude_range : list of two int or floats
+        latitude bounds for observations.
+    longitude_range : list of two int or floats
+        longitude bounds for observations.
+    Yr_list : list of int or floats
+        list of years for included observations
 
-print('fetched observations. total number: ' + str(result_num))
+    Returns
+    -------
+    id_list : np.array
+        Data array containing the following metadata (columns):
+            - obs_id : observation ID
+            - photo_id : photo ID
+            - extension : photo file extension (e.g. .jpg)
 
-# make an array that collects all the IDs.
-id_list = pd.DataFrame(columns = ['obs_id','photo_id','extension'])
+"""
+    # TODO add input tests to this function
 
-print('putting photo IDs into list...')
 
-for i in range(num_page):
+    client = iNatClient()
+
+    # these are placeholder names
+    latitude_range = [30,31]
+    longitude_range = [-100, -99]
+    Yr_list = [2011,2012]
+
+    # query a response of just observation IDs to get a count of observations in our lat,lon,time range.
     response = get_observations(
-       nelat= latitude_range[1],
-    nelng= longitude_range[1],
-    swlat= latitude_range[0],
-    swlng= longitude_range[0],
-    year=Yr_list,
-    photo_license=['CC0','CC-BY-NC'],
-    per_page = 50,
-    page = i+1) 
+        nelat= latitude_range[1],
+        nelng= longitude_range[1],
+        swlat= latitude_range[0],
+        swlng= longitude_range[0],
+        year=Yr_list,
+        photo_license=['CC0','CC-BY-NC'],
+        only_id = 1,
+        per_page = 50) 
 
-    myobs = Observation.from_json_list(response)
-    
-    n_obs = int(result_num - 50*(i))
-    if n_obs > 50: n_obs = 50
+    result_num = response["total_results"]
+    num_page = int(np.ceil(result_num / 50)) # get total number of pages
 
-    for j in range(n_obs):
-        id_list.loc[50*i + j] = [myobs[j].id, myobs[j].photos[0].id, myobs[j].photos[0].url.rsplit('.',1)[-1]]
-        # assigns next row of id_list to obs_id, photo_id, and photo file extension
+    print('fetched observations. total number: ' + str(result_num))
 
-    print('page ' + str(i+1) + ' done.')
+    # make an array that collects all the IDs.
+    id_list = pd.DataFrame(columns = ['obs_id','photo_id','extension'])
 
-# this script now successfully gets a dataframe of photo IDs from a given location range and year list!
+    print('putting photo IDs into list...')
 
-print(id_list) # perhaps we should save this dataframe in a folder or something?
+    # query full response of observations.
+    for i in range(num_page):
+        response = get_observations(
+        nelat= latitude_range[1],
+        nelng= longitude_range[1],
+        swlat= latitude_range[0],
+        swlng= longitude_range[0],
+        year=Yr_list,
+        photo_license=['CC0','CC-BY-NC'],
+        per_page = 50,
+        page = i+1) 
 
-# additionally, we should add rows for the lat, lon, and time of observation!!!
+        myobs = Observation.from_json_list(response) # convert into pyinaturalist "observation" object
+        
+        n_obs = int(result_num - 50*(i))
+        if n_obs > 50: n_obs = 50
+
+        for j in range(n_obs):
+            id_list.loc[50*i + j] = [myobs[j].id, myobs[j].photos[0].id, myobs[j].photos[0].url.rsplit('.',1)[-1]]
+            # assigns next row of id_list to obs_id, photo_id, and photo file extension
+
+        print('page ' + str(i+1) + ' done.')
+
+    return(id_list)
+
+    # TODO we should add rows to id_list for the lat, lon, and time of observation!!!
