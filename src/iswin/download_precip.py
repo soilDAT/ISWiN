@@ -2,6 +2,9 @@ import cdsapi
 
 # INSERT SOME CODE TO GRAB YEAR, MONTH, AND AREA FROM USER INPUT
 
+# TODO: needs to be turned into a function, with year inputs and latitude/longitude inputs.
+# TODO: figure out how to store api key. I made an account for ISWiN, that can be a temporary solution...
+
 #note: api key needed, in $HOME/.cdsapi file...
 # perhaps we set up an environment variable with the api key in it?
 
