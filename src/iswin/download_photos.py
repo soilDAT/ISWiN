@@ -7,7 +7,7 @@ import numpy as np
 import os
 import datetime
 
-def download_photos(id_list):
+def get_photos(id_list):
     """ Starting from the list of photo_ids gotten from get_photo_id.py, download photos from the
  aws hosted iNaturalist open dataset to a unique directory on the user's local machine. 
 
@@ -47,3 +47,4 @@ def download_photos(id_list):
     os.system("cat " + dir_str + "/photo_list.txt" + " | parallel --colsep ' ' aws s3 cp {1} {2} {3}")
 
     print('...download complete.')
+    return dir_str
