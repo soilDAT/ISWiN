@@ -35,10 +35,10 @@ def get_photo_id(latitude_range,longitude_range,Yr_list):
 
     client = iNatClient()
 
-    # these are placeholder names
-    latitude_range = [30,31]
-    longitude_range = [-100, -99]
-    Yr_list = [2011,2012]
+    # # these are placeholder values
+    # latitude_range = [30,31]
+    # longitude_range = [-100, -99]
+    # Yr_list = [2011,2012]
 
     # query a response of just observation IDs to get a count of observations in our lat,lon,time range.
     response = get_observations(
