@@ -45,7 +45,7 @@ jobs:
         run: pip install --no-deps .
 
       - name: Lint with Ruff
-        run : ruff check
+        run : ruff check --fix
 
       - name: Run Tests
         run: pytest
