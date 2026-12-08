@@ -1,9 +1,9 @@
 import numpy as np
 import torch 
 import matplotlib.pyplot as plt
-import iswin
-from iswin.download_photos import *
-from iswin.download_precip import *
+import ISWiN
+from ISWiN.download_photos import *
+from ISWiN.download_precip import *
 from PIL import Image #TO-DO: need to add to conda env (pillow)
 
 """NOTE: Below, I've listed the important components for this file:
