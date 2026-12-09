@@ -31,14 +31,34 @@ def get_photo_id(latitude_range,longitude_range,Yr_list):
 
 """
     # TODO add input tests to this function
+    if len(latitude_range) != 2:
+        raise ValueError("Latitude bounds must be two increasing values")
+    else:
+        pass
+    if latitude_range[1] <= latitude_range[0]:
+        raise ValueError("Latitude bounds must be two increasing values")
 
+    if len(longitude_range) != 2:
+        raise ValueError("Longitude bounds must be two increasing values")
+    else:
+        pass
+    if longitude_range[1] <= longitude_range[0]:
+        raise ValueError("Longitude bounds must be two increasing values")
 
-    client = iNatClient()
-
-    # # these are placeholder values
+    # # these are example placeholder values for each input
     # latitude_range = [30,31]
     # longitude_range = [-100, -99]
     # Yr_list = [2011,2012]
+
+    # make sure latitude is two increasing values
+
+    # make sure longitude is two increasing values
+
+    # make sure Yr_list is non zero
+
+    client = iNatClient()
+
+
 
     # query a response of just observation IDs to get a count of observations in our lat,lon,time range.
     response = get_observations(
