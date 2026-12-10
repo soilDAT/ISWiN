@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 from pyinaturalist import *
 
+
 def get_photo_id(latitude_range,longitude_range,Yr_list, max_pages = 100):
     """ get IDs for a subset of the open iNaturalist dataset according to
     latitude, longitude, and time period of interest.
@@ -80,7 +81,7 @@ def get_photo_id(latitude_range,longitude_range,Yr_list, max_pages = 100):
         myobs = Observation.from_json_list(response) # convert into pyinaturalist "observation" object
         
         n_obs = int(result_num - 50*(i))
-        if n_obs > 50: n_obs = 50
+        n_obs = min(n_obs, 50)
 
         for j in range(n_obs):
             id_list.loc[50*i + j] = [myobs[j].id, myobs[j].photos[0].id, myobs[j].photos[0].url.rsplit('.',1)[-1], myobs[j].observed_on, myobs[j].place_guess]

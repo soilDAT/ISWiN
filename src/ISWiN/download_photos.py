@@ -2,10 +2,9 @@
  aws hosted iNaturalist open dataset. """
 
 
-import pandas as pd
-import numpy as np
-import os
 import datetime
+import os
+
 
 def get_photos(id_list):
     """ Starting from the list of photo_ids gotten from get_photo_id.py, download photos from the
