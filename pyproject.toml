@@ -31,7 +31,7 @@ Issues = "https://github.com/soilDAT/ISWiN/issues"
 
 # Optional upgrades beyond the default ruff rules
 # [tool.ruff.lint]
-# select = [
+# select = [ "DOC" # check docstrings
     # "E", # pycodestyle: detect deviations from PEP8 rules
     # "W", # pycodestyle warnings: detect deviations from PEP8 suggestions
     # "F", # Pyflakes: detect code errors, potential bugs

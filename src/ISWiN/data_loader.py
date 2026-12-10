@@ -1,11 +1,8 @@
 import numpy as np
-import torch 
-import matplotlib.pyplot as plt
-import iswin
 from iswin.download_photos import *
 from iswin.download_precip import *
-from PIL import Image #TO-DO: need to add to conda env (pillow)
 from iswin.get_photo_id import *
+from PIL import Image  #TO-DO: need to add to conda env (pillow)
 
 """NOTE: Below, I've listed the important components for this file:
 1) load the datasets into torch tensors with correct input shapes

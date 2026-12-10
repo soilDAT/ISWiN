@@ -5,10 +5,10 @@
 
 
 import os
-from dask import dataframe as dd
-import pandas as pd
+
 import requests
 from bs4 import BeautifulSoup
+from dask import dataframe as dd
 
 latitude_range = [30,35]
 longitude_range = [-100, -95]
