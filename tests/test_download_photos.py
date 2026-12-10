@@ -1,7 +1,5 @@
 import os
-
 import pandas as pd
-
 from ISWiN.download_photos import get_photos
 
 # using Iowa 1971 as mini test case (same as for test_get_photo_id.py)
