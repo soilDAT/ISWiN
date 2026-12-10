@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 from pyinaturalist import *
 
-def get_photo_id(latitude_range,longitude_range,Yr_list):
+def get_photo_id(latitude_range,longitude_range,Yr_list, max_pages = 100):
     """ get IDs for a subset of the open iNaturalist dataset according to
     latitude, longitude, and time period of interest.
 
@@ -48,6 +48,7 @@ def get_photo_id(latitude_range,longitude_range,Yr_list):
         swlng= longitude_range[0],
         year=Yr_list,
         photo_license=['CC0','CC-BY-NC'],
+        iconic_taxa = 'Plantae',
         only_id = 1,
         per_page = 50) 
 
@@ -57,12 +58,14 @@ def get_photo_id(latitude_range,longitude_range,Yr_list):
     print('fetched observations. total number: ' + str(result_num))
 
     # make an array that collects all the IDs.
-    id_list = pd.DataFrame(columns = ['obs_id','photo_id','extension'])
+    id_list = pd.DataFrame(columns = ['obs_id','photo_id','extension', 'date', 'location'])
 
     print('putting photo IDs into list...')
 
     # query full response of observations.
-    for i in range(num_page):
+    for i in range(min(num_page, max_pages)):
+        if i == (max_pages-1):
+            print('Reached maximum number of pages. Results will truncate here.')
         response = get_observations(
         nelat= latitude_range[1],
         nelng= longitude_range[1],
@@ -70,6 +73,7 @@ def get_photo_id(latitude_range,longitude_range,Yr_list):
         swlng= longitude_range[0],
         year=Yr_list,
         photo_license=['CC0','CC-BY-NC'],
+        iconic_taxa = 'Plantae',
         per_page = 50,
         page = i+1) 
 
@@ -79,11 +83,7 @@ def get_photo_id(latitude_range,longitude_range,Yr_list):
         if n_obs > 50: n_obs = 50
 
         for j in range(n_obs):
-            id_list.loc[50*i + j] = [myobs[j].id, myobs[j].photos[0].id, myobs[j].photos[0].url.rsplit('.',1)[-1]]
-            # assigns next row of id_list to obs_id, photo_id, and photo file extension
-
+            id_list.loc[50*i + j] = [myobs[j].id, myobs[j].photos[0].id, myobs[j].photos[0].url.rsplit('.',1)[-1], myobs[j].observed_on, myobs[j].place_guess]
+            # assigns next row of id_list to obs_id, photo_id, photo file extension, date, and location
         print('page ' + str(i+1) + ' done.')
-
     return(id_list)
-
-    # TODO we should add rows to id_list for the lat, lon, and time of observation!!!
