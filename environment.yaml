@@ -1,4 +1,4 @@
-name: iswin
+name: env-iswin
 
 channels:
 - conda-forge
