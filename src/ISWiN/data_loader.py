@@ -10,7 +10,7 @@ from PIL import Image  #TO-DO: need to add to conda env (pillow)
 3) normalize the data
 """
 
-def photo_reshape(photo_dir):
+def photo_reshape(photo_dir, shape = [224, 224]):
     """
     This function loads the iNaturalist photos and reshapes to 224x224x3
 
@@ -31,11 +31,13 @@ def photo_reshape(photo_dir):
         if file.endswith(".jpg") or file.endswith(".png") or file.endswith(".gif") or file.endswith(".jpeg"):
             count+=1
             img = Image.open(os.path.join(photo_dir, file))
-            res = img.resize((224,224))
+            res = img.resize((shape[0], shape[1]))
             image = np.array(res)
             max_pixel = np.max(image)
             image_rescaled = image/max_pixel
             images.append(image_rescaled)
+    if count == 0:
+        raise LookupError('There are no images in the photo directory specified.')
     return images
 
 def sort_time(id_list):
@@ -55,12 +57,13 @@ def sort_time(id_list):
     """
     dates_df = id_list['date']
     dates_sorted = dates_df.sort_values()
+    print('sorted',dates_sorted)
     indices = np.array(dates_sorted.index)
 
     return indices
 
 
-def data_load(latitude_range, longitude_range, Yr_list, max_pages=5):
+def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, shape = [224, 224]):
     """
     This function loads the iNaturalist photos and the precipitation data 
     for the region and dates selected. It reshapes the dataset using a spline to match the 
@@ -84,10 +87,10 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5):
     #------------- Obtain the iNaturalist Photos -----------------
     id_list = get_photo_id(latitude_range, longitude_range, Yr_list, max_pages = max_pages) # obtain the photo id list
     photo_dir = get_photos(id_list) #save the images to a time-stamped directory
-    
-    #------------- Reshape the photos to 224x224 -----------------
-    images = photo_reshape(photo_dir)
 
+    #------------- Reshape the photos to specified dimensions -----------------
+    images = photo_reshape(photo_dir, shape)
+    print(id_list['date'])
     #------------- Load the time of photos -----------------------
     time_ind = sort_time(id_list)
     print(time_ind)
@@ -97,10 +100,13 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5):
 
 
 
-lat_range = [29,30]
-long_range = [-100,-99]
+
+lat_range = [29.02,29.07]
+long_range = [-100,-95]
 Yr = [2024]
 data_load(latitude_range=lat_range, longitude_range=long_range, Yr_list=Yr, max_pages=1)
+
+
 
 
 # ## just run python src/iswin/data_loader.py from home dir in terminal to test the above
