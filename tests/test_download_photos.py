@@ -1,3 +1,4 @@
+import pytest
 import os
 import pandas as pd
 from ISWiN.download_photos import get_photos
@@ -63,17 +64,13 @@ def test_edge_test():
     category: edge test
 
     calls get_photos with an empty data frame
-    passes if it makes a 'home/.../iNAT_photos_[time]' folder
-    that only contains an empty photo_list.txt file and nothing else
+    passes if it raises a LookupError with the correct message
     """
 
     empty_df = pd.DataFrame()
 
-    empty_path = get_photos(empty_df)
-    empty_photo_list_path = os.path.join(empty_path, 'photo_list.txt')
-
-    assert os.path.isfile(empty_photo_list_path) # exists
-    assert(os.stat(empty_photo_list_path).st_size == 0) # is empty
+    with pytest.raises(LookupError, match = 'The input id_list is empty. get_photos requires that the id_list is not empty.'):
+        get_photos(empty_df)
 
 
 

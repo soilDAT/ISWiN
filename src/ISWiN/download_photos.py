@@ -20,12 +20,18 @@ def get_photos(id_list):
 
     """
 
+    num_photos = len(id_list)
+                         
+    if num_photos == 0:
+        raise LookupError('The input id_list is empty. get_photos requires that the id_list is not empty.')
+    
+
     dt_str = datetime.datetime.now().strftime('%Y%m%d%H%M%S') # current time
     dir_str = os.getenv('HOME') + "/iNat_photos_" + dt_str # unique directory to save photos in (labelled with time)
 
     os.mkdir(dir_str) # make directory for photos
 
-    print(str(len(id_list)) + ' photos to download. setting up directory at ' + dir_str + '...')
+    print(str(num_photos) + ' photos to download. setting up directory at ' + dir_str + '...')
 
     # format of aws photo paths is: s3://inaturalist-open-data/photos/[photo_id]/medium.[extension]
 
