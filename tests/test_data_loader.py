@@ -37,8 +37,8 @@ def data_loader_one_shot():
     author: amysrude
     reviewer: lilaperkins
     category: one shot test
-    description: I manually found the correct_time array for the specified ranges. 
-        I will use this to check that the sort_time() function correctly sorts the indices.
+    description: The correct_time array was manually computed for the specified ranges. 
+        This test compares the output of the sort_time() function to make sure that it correctly sorts the dates in chronological order. 
     """
     lat_range = [29.02,29.07]
     long_range = [-100,-95]
