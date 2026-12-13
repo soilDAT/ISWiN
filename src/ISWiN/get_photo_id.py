@@ -21,6 +21,8 @@ def get_photo_id(latitude_range,longitude_range,Yr_list, max_pages = 100):
         longitude bounds for observations.
     Yr_list : list of int or floats
         list of years for included observations
+    max_pages : int
+        Maximum number of pages to retrieve. Default is 100
 
     Returns
     -------
