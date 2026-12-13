@@ -53,7 +53,7 @@ Contributors List
   - [ ] `eval_model.py`
 - [ ] TEST
   - [ ] send downloaded photos for test to a `test/data` dir instead of the users home dir
-  - [ ] add `test_get_photo_id_checks.py` into `test_get_photo_id.py` (one test file per code file)
+  - [ ] add `test_get_photo_id_checks.py` into `test_get_photo_id.py` (one test file per code file) (DO NOT DO THIS UNTIL THEY GRADE HW3)
   - [ ] `test_data_loader.py`
     - [ ] change from ISWiN... import * to from ISWiN... import function (for style reasons)
   - [ ] need to add tests to `test_download_precip.py`
