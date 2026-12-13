@@ -1,5 +1,5 @@
-import pytest
 import numpy as np
+import pytest
 from iswin.data_loader import *
 
 
@@ -13,7 +13,6 @@ def data_loader_smoke_test():
     lonlist = [-100, -99.5]
     Yr_list = [2018]
     data_load(latitude_range=latlist, longitude_range=lonlist, Yr_list=Yr_list, max_pages =11)
-    return 
 
 
 def data_loader_edge_case():
@@ -29,7 +28,6 @@ def data_loader_edge_case():
     Yr = [2024]
     with pytest.raises(LookupError, match = "There are no images in the photo directory specified."):
         data_load(lat_range,long_range,Yr)
-    return
 
 
 def data_loader_one_shot():
@@ -49,7 +47,6 @@ def data_loader_one_shot():
     _, _, time_ind = data_load(lat_range, long_range, Yr)
     
     np.testing.assert_allclose(time_ind, correct_time)
-    return 
     
     
 def data_loader_pattern_test():

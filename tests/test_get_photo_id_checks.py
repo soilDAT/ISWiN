@@ -2,6 +2,7 @@ import pytest
 
 from ISWiN.get_photo_id import get_photo_id
 
+
 def test_smoke():
     """
     author: adity03
@@ -17,7 +18,6 @@ def test_smoke():
     assert "obs_id" in id_list.columns
     assert "photo_id" in id_list.columns
 
-    return
 
 
 def test_one_shot():
@@ -41,7 +41,6 @@ def test_one_shot():
     actual_photo_id = photo.iloc[0]
     assert actual_photo_id == expected_photo_id
 
-    return
 
 def test_edge_test():
     """
@@ -54,7 +53,6 @@ def test_edge_test():
     with pytest.raises(ValueError, match="Number of pages must be greater than 0"):
         get_photo_id([47.6, 47.8],[-122.33, -122.30],[2020], max_pages=0)
 
-    return
 
 
 def test_pattern():
@@ -73,4 +71,3 @@ def test_pattern():
         assert not id_list.empty
         assert id_list["obs_id"].is_unique
         
-    return

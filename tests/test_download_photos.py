@@ -1,6 +1,8 @@
-import pytest
 import os
+
 import pandas as pd
+import pytest
+
 from ISWiN.download_photos import get_photos
 from ISWiN.get_photo_id import get_photo_id
 

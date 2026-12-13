@@ -1,6 +1,8 @@
-import pytest
 import numpy as np
+import pytest
+
 from ISWiN.get_photo_id import get_photo_id
+
 
 def smoke_test():
     """
@@ -12,7 +14,6 @@ def smoke_test():
     lonlist = [-100, -99.5]
     Yr_list = [2010]
     get_photo_id(latlist,lonlist,Yr_list)
-    return
 
 def incomplete_latitude():
     """
@@ -26,7 +27,6 @@ def incomplete_latitude():
     with pytest.raises(ValueError, match="Latitude bounds must be two increasing values"):
         get_photo_id(latlist,lonlist,Yr_list)
 
-    return
 
 def iowa_1971():
     """
@@ -41,7 +41,6 @@ def iowa_1971():
     id_list = get_photo_id(latlist,lonlist,Yr_list)
     np.testing.assert_allclose(len(id_list), 1.)
     np.testing.assert_allclose(id_list['obs_id'][0],30576050)
-    return
 
 def bigger_space_more_photos():
     """
@@ -61,4 +60,3 @@ def bigger_space_more_photos():
     
     # # of observations in smaller range strictly less than # of observations in larger range
     assert all(length_list[i] <= length_list[i + 1] for i in range(len(length_list) - 1))
-    return
