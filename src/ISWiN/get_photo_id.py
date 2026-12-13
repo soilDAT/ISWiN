@@ -21,6 +21,8 @@ def get_photo_id(latitude_range,longitude_range,Yr_list, max_pages = 100):
         longitude bounds for observations.
     Yr_list : list of int or floats
         list of years for included observations
+    max_pages : int
+        Maximum number of pages to retrieve. Default is 100
 
     Returns
     -------
@@ -45,6 +47,9 @@ def get_photo_id(latitude_range,longitude_range,Yr_list, max_pages = 100):
         pass
     if longitude_range[1] <= longitude_range[0]:
         raise ValueError("Longitude bounds must be two increasing values")
+    
+    if max_pages < 1:
+        raise ValueError("Number of pages must be greater than 0")
 
     # # these are example placeholder values for each input
     # latitude_range = [30,31]
@@ -56,6 +61,8 @@ def get_photo_id(latitude_range,longitude_range,Yr_list, max_pages = 100):
     # make sure longitude is two increasing values
 
     # make sure Yr_list is non zero
+
+    #make sure max_pages is greater than zero
 
     client = iNatClient()
 
