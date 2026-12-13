@@ -1,7 +1,7 @@
 import numpy as np
-from iswin.download_photos import *
-from iswin.download_precip import *
-from iswin.get_photo_id import *
+from ISWiN.download_photos import *
+from ISWiN.download_precip import *
+from ISWiN.get_photo_id import *
 from PIL import Image  #TO-DO: need to add to conda env (pillow)
 
 """NOTE: Below, I've listed the important components for this file:

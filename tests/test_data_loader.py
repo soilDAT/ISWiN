@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from iswin.data_loader import *
+from ISWiN.data_loader import *
 
 
 def data_loader_smoke_test():

@@ -12,12 +12,15 @@ def get_photos(id_list):
 
  Parameters
  ----------
- id_list : np.array 
+ id_list : pandas DataFrame
          Data array from get_photo_id.py containing the following metadata (columns):
             - obs_id : observation ID
             - photo_id : photo ID
             - extension : photo file extension (e.g. .jpg)
 
+Returns
+-------
+dir_str : string containing the folder path
     """
 
     num_photos = len(id_list)
