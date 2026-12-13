@@ -18,7 +18,7 @@ Contributors List
 4. A list of all the team members who contributed and what their contributions were
 5. How generative AI was used in developing the project
 
-**TODO - things we need to do for the rest of the project: **
+**TODO - things we need to do for the rest of the project:**
 
 - [ ] `__init__.py` 
   - [ ] i don't really know what we are supposed to do here...
