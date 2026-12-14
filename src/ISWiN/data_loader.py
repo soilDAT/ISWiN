@@ -1,7 +1,8 @@
+import os
 import numpy as np
-from ISWiN.download_photos import *
-from ISWiN.download_precip import *
-from ISWiN.get_photo_id import *
+from ISWiN.download_photos import get_photos
+from ISWiN.download_precip import get_precip
+from ISWiN.get_photo_id import get_photo_id
 from PIL import Image  #TO-DO: need to add to conda env (pillow)
 
 """NOTE: Below, I've listed the important components for this file:
@@ -78,10 +79,26 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, shape = [22
         list of two int or floats longitute bounds for observations. 
 
     Yr_list (list or ndarray):
-        list of years for included observations
+        list of years for included observations.
+    
+    max_pages (int):
+        Maximum number of pages to retrieve. Default is 5.
+    
+    shape (list or ndarray):
+        Dimensions to resize the photos. Default is [224, 224].
+
+
 
     Output
     ------------------
+    images (list):
+        List of resized and normalized photos stored as ndarrays.
+
+    photo_dir (str):
+        Directory where the downloaded photos are saved.
+
+    time_ind (ndarray):
+        Indices of observations sorted by date.
     
     """
     #------------- Obtain the iNaturalist Photos -----------------
@@ -100,11 +117,11 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, shape = [22
 
 
 
-
-lat_range = [29.02,29.07]
-long_range = [-100,-95]
-Yr = [2024]
-data_load(latitude_range=lat_range, longitude_range=long_range, Yr_list=Yr, max_pages=1)
+if __name__ == "__main__":
+    lat_range = [29.02,29.07]
+    long_range = [-100,-95]
+    Yr = [2024]
+    data_load(latitude_range=lat_range, longitude_range=long_range, Yr_list=Yr, max_pages=1)
 
 
 
