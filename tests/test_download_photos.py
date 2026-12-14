@@ -19,19 +19,18 @@ def test_smoke(tmp_path):
     """
     author: lilaperkins
     reviewer: amysrude
-    category: smoke test
+    category: smoke test.
 
     calls get_photos on a single known photo 
     passes if function runs without errors
     """
-    
     get_photos(iowa1971_test_df, data_dir=str(tmp_path))
 
 def test_one_shot(tmp_path):
     """
     author: lilaperkins
     reviewer: amysrude
-    category: one shot test
+    category: one shot test.
 
     calls get_photos on a single known photo (Iowa 1971)
     passes if the output matches the expected output
@@ -40,7 +39,6 @@ def test_one_shot(tmp_path):
             '/iNat_photos_' and '/47774852.jpg --no-sign-request'
             (i.e. the three parts of the photo list text that don't change based on user or time) 
     """
-    
     iowa1971_folder_path = get_photos(iowa1971_test_df, data_dir=str(tmp_path))
 
     iowa1971_photo_path = os.path.join(iowa1971_folder_path, '47774852.jpg')
@@ -63,12 +61,11 @@ def test_edge_test(tmp_path):
     """
     author: lilaperkins
     reviewer: amysrude
-    category: edge test
+    category: edge test.
 
     calls get_photos with an empty data frame
     passes if it raises a LookupError with the correct message
     """
-
     empty_df = pd.DataFrame()
 
     with pytest.raises(LookupError, match = 'The input id_list is empty. get_photos requires that the id_list is not empty.'):
@@ -80,13 +77,12 @@ def test_pattern(tmp_path):
     """
     author: lilaperkins
     reviewer: amysrude
-    category: pattern test 
+    category: pattern test. 
 
 
     As we increase the length of id_list input to get_photos, 
     the number of photos in the 'home/.../iNAT_photos_[time]' folder is non-decreasing.
     """
-
     latlist = [30.5,31]
     lonlist = [-100, -99.5]
     Yr_list = [2010, 2011, 2012]

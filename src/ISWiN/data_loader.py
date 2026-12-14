@@ -5,18 +5,20 @@ from ISWiN.download_photos import *
 from ISWiN.download_precip import *
 from ISWiN.get_photo_id import *
 
+PHOTO_SHAPE = [224, 224]
+
 """NOTE: Below, I've listed the important components for this file:
 1) load the datasets into torch tensors with correct input shapes
 2) split the data into train, val, and test sets. 
 3) normalize the data
 """
 
-def photo_reshape(photo_dir, shape = [224, 224]):
+def photo_reshape(photo_dir, shape = PHOTO_SHAPE):
     """
-    This function loads the iNaturalist photos and reshapes to 224x224x3
+    This function loads the iNaturalist photos and reshapes to 224x224x3.
 
     Parameters
-    -----------------------
+    ----------
     photo_dir (str):
         directory name for where the iNaturalist photos were downloaded to. 
 
@@ -29,7 +31,7 @@ def photo_reshape(photo_dir, shape = [224, 224]):
     count = 0
     images = []
     for file in os.listdir(photo_dir):
-        if file.endswith(".jpg") or file.endswith(".png") or file.endswith(".gif") or file.endswith(".jpeg"):
+        if file.endswith((".jpg", ".png", ".gif", ".jpeg")):
             count+=1
             img = Image.open(os.path.join(photo_dir, file))
             res = img.resize((shape[0], shape[1]))
@@ -46,7 +48,7 @@ def sort_time(id_list):
     This function sorts the indices according to the dates of the photos.
 
     Parameters
-    -----------------------
+    ----------
     id_list (datafram):
         dataframe containing identification information for downloaded photos dataset. 
 
@@ -64,14 +66,14 @@ def sort_time(id_list):
     return indices
 
 
-def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, shape = [224, 224], data_dir = None):
+def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, shape = PHOTO_SHAPE, data_dir = None):
     """
     This function loads the iNaturalist photos and the precipitation data 
     for the region and dates selected. It reshapes the dataset using a spline to match the 
     correct dimensions. 
     
     Parameters
-    ------------------
+    ----------
     latitude_range (list or ndarray): 
         list of two int or floats latitude bounds for observations.
 

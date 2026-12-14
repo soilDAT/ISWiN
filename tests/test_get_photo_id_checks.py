@@ -8,7 +8,7 @@ def test_smoke():
     author: adity03
     reviewer: cbfried
     category: smoke-test
-    Description: Smoke test to make sure the function runs and returns observation and photo IDs
+    Description: Smoke test to make sure the function runs and returns observation and photo IDs.
 
     """
     latitude_range = [47.6, 47.8]
@@ -47,7 +47,7 @@ def test_edge_test():
     author: adity03
     reviewer: cbfried
     category: edge-test
-    Description: Edge test to make sure an error is raised when the number of pages is less than one
+    Description: Edge test to make sure an error is raised when the number of pages is less than one.
 
     """
     with pytest.raises(ValueError, match="Number of pages must be greater than 0"):
@@ -60,7 +60,7 @@ def test_pattern():
     author: adity03
     reviewer: cbfried
     category: pattern-test
-    Description: Pattern test to check that each search returns unique observation IDs
+    Description: Pattern test to check that each search returns unique observation IDs.
     
     """
     years = [2020, 2021, 2022]

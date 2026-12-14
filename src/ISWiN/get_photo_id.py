@@ -1,5 +1,6 @@
-""" get IDs for a subset of the open iNaturalist dataset according to
-latitude, longitude, and time period of interest."""
+"""get IDs for a subset of the open iNaturalist dataset according to
+latitude, longitude, and time period of interest.
+"""
 
 import numpy as np
 import pandas as pd
@@ -7,7 +8,7 @@ from pyinaturalist import *
 
 
 def get_photo_id(latitude_range,longitude_range,Yr_list, max_pages = 100):
-    """ get IDs for a subset of the open iNaturalist dataset according to
+    """Get IDs for a subset of the open iNaturalist dataset according to
     latitude, longitude, and time period of interest.
 
     takes in the spatial and temporal range to subset over, and returns a
@@ -32,7 +33,7 @@ def get_photo_id(latitude_range,longitude_range,Yr_list, max_pages = 100):
             - photo_id : photo ID
             - extension : photo file extension (e.g. .jpg)
 
-"""
+    """
     # TODO add input tests to this function
     if len(latitude_range) != 2:
         raise ValueError("Latitude bounds must be two increasing values")
@@ -63,9 +64,6 @@ def get_photo_id(latitude_range,longitude_range,Yr_list, max_pages = 100):
     # make sure Yr_list is non zero
 
     #make sure max_pages is greater than zero
-
-    client = iNatClient()
-
 
 
     # query a response of just observation IDs to get a count of observations in our lat,lon,time range.

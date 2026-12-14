@@ -8,7 +8,7 @@ def test_data_loader_smoke(tmp_path):
     """
     author: amysrude
     reviewer: lilaperkins
-    category: smoke test
+    category: smoke test.
     """
     latlist = [30.5, 31]
     lonlist = [-100, -99.5]
@@ -58,7 +58,7 @@ def tes_data_loader_pattern(tmp_path):
     author: amysrude
     reviewer: lilaperkins
     category: pattern test
-    description: as the longitude range grows, the len of images should grow until it saturates at 50*max_pages
+    description: as the longitude range grows, the len of images should grow until it saturates at 50*max_pages.
     """
     lat_range = [29.02,29.07]
     Yr = [2024]

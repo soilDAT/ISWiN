@@ -15,7 +15,7 @@ AREA_DEFAULT = [50, -125, 40, -115] # seattle area
 
 def get_precip(years=YEARS_DEFAULT, area=AREA_DEFAULT, data_dir=None):   
     """ 
-    DESCRIPTION
+    DESCRIPTION.
 
     Parameters
     ----------
@@ -29,7 +29,6 @@ def get_precip(years=YEARS_DEFAULT, area=AREA_DEFAULT, data_dir=None):
     -------
     dir_str : string containing the folder path
     """
-
     # TODO value error if years is not continuous 
     # [2017, 2016, 2015] ok but [2015, 2017] not ok
     
