@@ -23,10 +23,10 @@ Contributors List
 - [ ] `__init__.py` 
   - [ ] i don't really know what we are supposed to do here...
 - [ ] `data_loader.py`
-  - [ ] change from ISWiN... import * to from ISWiN... import function (for style reasons)
+  - [X] change from ISWiN... import * to from ISWiN... import function (for style reasons)
   - [ ] remove the todo comment at the top (?)
-  - [ ] finish `data_load` docstring
-  - [ ] put the last four lines into a `if __main__` statment
+  - [X] finish `data_load` docstring
+  - [X] put the last four lines into a `if __main__` statment
   - [ ] check what we need outputed for `model.py`
     - [ ] add a `build_dataset` function that formats the data (photos, precip, labels from ARM, etc.) into an east form for `model.py`
 - [ ] `download_photos.py` 
