@@ -30,20 +30,19 @@ def test_incomplete_latitude():
         get_photo_id(latlist,lonlist,Yr_list)
 
 
-def test_iowa_1971():
+def test_texas_1971():
     """
     author: cbfried
     reviewer: adity03
     category: one-shot test
-    description: from the iNaturalist website search, we can find that there's only one observation from Iowa in 1971.
-    One-shot test to see that we find that photo only and no others.
-    """
-    latlist = [42,42.5]
-    lonlist = [-96.5,-95.5]
+    description: from the iNaturalist website search, we can find that there's only one observation from Texas in 1971.
+    One-shot test to see that we find that photo only and no others"""
+    latlist = [34.5,35]
+    lonlist = [-102,-101]
     Yr_list = [1971]
     id_list = get_photo_id(latlist,lonlist,Yr_list)
     np.testing.assert_allclose(len(id_list), 1.)
-    np.testing.assert_allclose(id_list['obs_id'][0],30576050)
+    np.testing.assert_allclose(id_list['obs_id'][0],198292769)
 
 def test_bigger_space_more_photos():
     """

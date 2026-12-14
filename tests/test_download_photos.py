@@ -6,9 +6,9 @@ import pytest
 from ISWiN.download_photos import get_photos
 from ISWiN.get_photo_id import get_photo_id
 
-# using Iowa 1971 as mini test case (same as for test_get_photo_id.py)
-iowa1971_test_df = pd.DataFrame({'obs_id': [30576050],
-                                 'photo_id': [47774852],
+# using texas 1971 as mini test case (same as for test_get_photo_id.py)
+texas1971_test_df = pd.DataFrame({'obs_id': [198292769],
+                                 'photo_id': [349461270],
                                  'extension': ['jpg']})
 
 sea2026_test_df = pd.DataFrame({'obs_id': [419574298],
@@ -24,7 +24,7 @@ def test_smoke(tmp_path):
     calls get_photos on a single known photo 
     passes if function runs without errors
     """
-    get_photos(iowa1971_test_df, data_dir=str(tmp_path))
+    get_photos(texas1971_test_df, data_dir=str(tmp_path))
 
 def test_one_shot(tmp_path):
     """
@@ -32,28 +32,28 @@ def test_one_shot(tmp_path):
     reviewer: amysrude
     category: one shot test.
 
-    calls get_photos on a single known photo (Iowa 1971)
+    calls get_photos on a single known photo (Texas 1971)
     passes if the output matches the expected output
-        1. a photo titled '47774852.jpg' in the home/.../iNAT_photos_[time] folder 
-        2. the photo list content includes 's3://inaturalist-open-data/photos/47774852/small.jpg', 
-            '/iNat_photos_' and '/47774852.jpg --no-sign-request'
+        1. a photo titled '349461270.jpg' in the home/.../iNAT_photos_[time] folder 
+        2. the photo list content includes 's3://inaturalist-open-data/photos/349461270/small.jpg', 
+            '/iNat_photos_' and '/349461270.jpg --no-sign-request'
             (i.e. the three parts of the photo list text that don't change based on user or time) 
     """
-    iowa1971_folder_path = get_photos(iowa1971_test_df, data_dir=str(tmp_path))
+    texas1971_folder_path = get_photos(texas1971_test_df, data_dir=str(tmp_path))
 
-    iowa1971_photo_path = os.path.join(iowa1971_folder_path, '47774852.jpg')
-    iowa1971_photo_list_path = os.path.join(iowa1971_folder_path, 'photo_list.txt')
+    texas1971_photo_path = os.path.join(texas1971_folder_path, '349461270.jpg')
+    texas1971_photo_list_path = os.path.join(texas1971_folder_path, 'photo_list.txt')
 
     # check that the files exist
-    assert os.path.isfile(iowa1971_photo_path)
-    assert os.path.isfile(iowa1971_photo_list_path)
+    assert os.path.isfile(texas1971_photo_path)
+    assert os.path.isfile(texas1971_photo_list_path)
 
     # check that the photo list includes what we expect
-    with open(iowa1971_photo_list_path) as photo_list:
+    with open(texas1971_photo_list_path) as photo_list:
         photo_list_text = photo_list.read()
-        assert('s3://inaturalist-open-data/photos/47774852/small.jpg' in photo_list_text)
+        assert('s3://inaturalist-open-data/photos/349461270/small.jpg' in photo_list_text)
         assert( str(tmp_path) in photo_list_text)
-        assert('/47774852.jpg --no-sign-request' in photo_list_text)
+        assert('/349461270.jpg --no-sign-request' in photo_list_text)
 
 
 
