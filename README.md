@@ -200,7 +200,7 @@ Silber, Israel, et al. "Synthesis of ARM User Facility Surface Rainfall Datasets
       - whole thing
     - [ ] issue #29 (predict soil moisture)
       - just tests 
-    - [ ] issue #28 (data loader)
+    - [X] issue #28 (data loader)
       - whole thing
     - [ ] issue #14 (download iNaturalist photos)
       - whole thing
