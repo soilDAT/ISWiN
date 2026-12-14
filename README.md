@@ -202,9 +202,9 @@ Silber, Israel, et al. "Synthesis of ARM User Facility Surface Rainfall Datasets
       - just tests 
     - [X] issue #28 (data loader)
       - whole thing
-    - [ ] issue #14 (download iNaturalist photos)
+    - [X] issue #14 (download iNaturalist photos)
       - whole thing
-    - [ ] issue #13 (download iNaturalist metadata)
+    - [X] issue #13 (download iNaturalist metadata)
       - whole thing
     - [ ] issue #12 (download precip data)
       - whole thing
