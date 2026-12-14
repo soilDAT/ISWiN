@@ -1,8 +1,11 @@
 import numpy as np
+from PIL import Image  #TO-DO: need to add to conda env (pillow)
+
 from ISWiN.download_photos import *
 from ISWiN.download_precip import *
 from ISWiN.get_photo_id import *
-from PIL import Image  #TO-DO: need to add to conda env (pillow)
+
+PHOTO_SHAPE = [224, 224]
 
 """NOTE: Below, I've listed the important components for this file:
 1) load the datasets into torch tensors with correct input shapes
@@ -10,12 +13,12 @@ from PIL import Image  #TO-DO: need to add to conda env (pillow)
 3) normalize the data
 """
 
-def photo_reshape(photo_dir, shape = [224, 224]):
+def photo_reshape(photo_dir, shape = PHOTO_SHAPE):
     """
-    This function loads the iNaturalist photos and reshapes to 224x224x3
+    This function loads the iNaturalist photos and reshapes to 224x224x3.
 
     Parameters
-    -----------------------
+    ----------
     photo_dir (str):
         directory name for where the iNaturalist photos were downloaded to. 
 
@@ -28,7 +31,7 @@ def photo_reshape(photo_dir, shape = [224, 224]):
     count = 0
     images = []
     for file in os.listdir(photo_dir):
-        if file.endswith(".jpg") or file.endswith(".png") or file.endswith(".gif") or file.endswith(".jpeg"):
+        if file.endswith((".jpg", ".png", ".gif", ".jpeg")):
             count+=1
             img = Image.open(os.path.join(photo_dir, file))
             res = img.resize((shape[0], shape[1]))
@@ -45,7 +48,7 @@ def sort_time(id_list):
     This function sorts the indices according to the dates of the photos.
 
     Parameters
-    -----------------------
+    ----------
     id_list (datafram):
         dataframe containing identification information for downloaded photos dataset. 
 
@@ -63,14 +66,14 @@ def sort_time(id_list):
     return indices
 
 
-def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, shape = [224, 224]):
+def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, shape = PHOTO_SHAPE, data_dir = None):
     """
     This function loads the iNaturalist photos and the precipitation data 
     for the region and dates selected. It reshapes the dataset using a spline to match the 
     correct dimensions. 
     
     Parameters
-    ------------------
+    ----------
     latitude_range (list or ndarray): 
         list of two int or floats latitude bounds for observations.
 
@@ -79,6 +82,10 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, shape = [22
 
     Yr_list (list or ndarray):
         list of years for included observations
+    
+    data_dir : string of the path to the directory the user wants to store their data at
+                if no data_dir is inputed then defaults to saving in the /data/photos folder
+        
 
     Output
     ------------------
@@ -86,7 +93,7 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, shape = [22
     """
     #------------- Obtain the iNaturalist Photos -----------------
     id_list = get_photo_id(latitude_range, longitude_range, Yr_list, max_pages = max_pages) # obtain the photo id list
-    photo_dir = get_photos(id_list) #save the images to a time-stamped directory
+    photo_dir = get_photos(id_list, data_dir=data_dir) #save the images to a time-stamped directory
 
     #------------- Reshape the photos to specified dimensions -----------------
     images = photo_reshape(photo_dir, shape)
@@ -94,17 +101,23 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, shape = [22
     #------------- Load the time of photos -----------------------
     time_ind = sort_time(id_list)
     print(time_ind)
+
+    #------------- get the precip data -----------------------
+    #area = [max(latitude_range), min(longitude_range, min(latitude_range), max(longitude_range)]
+    #precip_file = get_precip(Yr_list, area, data_dir=data_dir)
+
+    #------------- package data for model -----------------------
+    # TODO
     
     return images, photo_dir, time_ind
 
 
 
-
-
-lat_range = [29.02,29.07]
-long_range = [-100,-95]
-Yr = [2024]
-data_load(latitude_range=lat_range, longitude_range=long_range, Yr_list=Yr, max_pages=1)
+if __name__ == "__main__":
+    lat_range = [29.02,29.07]
+    long_range = [-100,-95]
+    Yr = [2024]
+    data_load(latitude_range=lat_range, longitude_range=long_range, Yr_list=Yr, max_pages=1)
 
 
 
