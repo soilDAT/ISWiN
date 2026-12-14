@@ -1,6 +1,7 @@
-import os
-import pandas as pd
 import json
+import os
+
+import pandas as pd
 
 
 def load_arm(filename="ARM_SGP_soilmoisture.csv", data_dir=None):
