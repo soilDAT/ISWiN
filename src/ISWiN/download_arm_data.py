@@ -1,7 +1,7 @@
 # TODO 
 # file to make functions for downloading and arranging ARM soil moisture data
 
-import act-atmos
+import act
 
 # TODO figure out login/key for arm data
 
