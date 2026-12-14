@@ -114,4 +114,8 @@ def get_photo_id(latitude_range,longitude_range,Yr_list, max_pages = 100):
             id_list.loc[50*i + j] = [myobs[j].id, myobs[j].photos[0].id, myobs[j].photos[0].url.rsplit('.',1)[-1], myobs[j].observed_on, myobs[j].place_guess]
             # assigns next row of id_list to obs_id, photo_id, photo file extension, date, and location
         print('page ' + str(i+1) + ' done.')
+
+
+    id_list['date'] = pd.to_datetime(id_list['date'], utc=True) # fixing the dates to be in one time zone (needed for sort function in data_loader)
+
     return(id_list)

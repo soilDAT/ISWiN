@@ -1,8 +1,9 @@
 import numpy as np
+from PIL import Image  #TO-DO: need to add to conda env (pillow)
+
 from ISWiN.download_photos import *
 from ISWiN.download_precip import *
 from ISWiN.get_photo_id import *
-from PIL import Image  #TO-DO: need to add to conda env (pillow)
 
 """NOTE: Below, I've listed the important components for this file:
 1) load the datasets into torch tensors with correct input shapes
@@ -63,7 +64,7 @@ def sort_time(id_list):
     return indices
 
 
-def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, shape = [224, 224]):
+def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, shape = [224, 224], data_dir = None):
     """
     This function loads the iNaturalist photos and the precipitation data 
     for the region and dates selected. It reshapes the dataset using a spline to match the 
@@ -79,6 +80,10 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, shape = [22
 
     Yr_list (list or ndarray):
         list of years for included observations
+    
+    data_dir : string of the path to the directory the user wants to store their data at
+                if no data_dir is inputed then defaults to saving in the /data/photos folder
+        
 
     Output
     ------------------
@@ -86,7 +91,7 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, shape = [22
     """
     #------------- Obtain the iNaturalist Photos -----------------
     id_list = get_photo_id(latitude_range, longitude_range, Yr_list, max_pages = max_pages) # obtain the photo id list
-    photo_dir = get_photos(id_list) #save the images to a time-stamped directory
+    photo_dir = get_photos(id_list, data_dir=data_dir) #save the images to a time-stamped directory
 
     #------------- Reshape the photos to specified dimensions -----------------
     images = photo_reshape(photo_dir, shape)
@@ -94,17 +99,23 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, shape = [22
     #------------- Load the time of photos -----------------------
     time_ind = sort_time(id_list)
     print(time_ind)
+
+    #------------- get the precip data -----------------------
+    #area = [max(latitude_range), min(longitude_range, min(latitude_range), max(longitude_range)]
+    #precip_file = get_precip(Yr_list, area, data_dir=data_dir)
+
+    #------------- package data for model -----------------------
+    # TODO
     
     return images, photo_dir, time_ind
 
 
 
-
-
-lat_range = [29.02,29.07]
-long_range = [-100,-95]
-Yr = [2024]
-data_load(latitude_range=lat_range, longitude_range=long_range, Yr_list=Yr, max_pages=1)
+if __name__ == "__main__":
+    lat_range = [29.02,29.07]
+    long_range = [-100,-95]
+    Yr = [2024]
+    data_load(latitude_range=lat_range, longitude_range=long_range, Yr_list=Yr, max_pages=1)
 
 
 

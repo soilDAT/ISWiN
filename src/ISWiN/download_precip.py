@@ -1,3 +1,5 @@
+import os
+
 import cdsapi
 
 # INSERT SOME CODE TO GRAB YEAR, MONTH, AND AREA FROM USER INPUT
@@ -8,12 +10,34 @@ import cdsapi
 #note: api key needed, in $HOME/.cdsapi file...
 # perhaps we set up an environment variable with the api key in it?
 
-def get_precip():
+YEARS_DEFAULT = [2016, 2017]
+AREA_DEFAULT = [50, -125, 40, -115] # seattle area
+
+def get_precip(years=YEARS_DEFAULT, area=AREA_DEFAULT, data_dir=None):   
+    """ 
+    DESCRIPTION
+
+    Parameters
+    ----------
+    years : list of years 
+            can be unordered but must be continuous
+    area : list with north west south east coordinates (max lat, min lon, min lat, max lon)
+    data_dir : string of the path to the directory the user wants to store their data at
+                if no data_dir is inputed then defaults to saving in the /data/photos folder
+
+    Returns
+    -------
+    dir_str : string containing the folder path
+    """
+
+    # TODO value error if years is not continuous 
+    # [2017, 2016, 2015] ok but [2015, 2017] not ok
+    
     dataset = "satellite-precipitation"
     request = {
         "variable": "all",
         "time_aggregation": "monthly_mean",
-        "year": ["2016", "2017"],
+        "year": years,
         "month": [
             "01", "02", "03",
             "04", "05", "06",
@@ -21,10 +45,25 @@ def get_precip():
             "10", "11", "12"
         ],
         "version": ["v3_3"],
-        "area": [90, -180, -90, 180]
+        "area": area
     }
 
+    if data_dir:
+        precip_dir = data_dir + "precip/"
+    else:
+        precip_dir = "./data/precip/"
+
+    # REQUIRE YEARS TO BE CONITNUOUS RANGE! (put at top)
+    precip_filename = "precip_" + str(min(years)) + "-" + str(max(years)) + "_(" + " ".join(map(str, area)) + ").zip" 
+
+    target = precip_dir + precip_filename
+
+    if os.path.isfile(target):
+        return target
+
     client = cdsapi.Client(url="https://cds.climate.copernicus.eu/api",key="84d590ca-6c13-47f4-9154-72d62e968ef6")
-    target = "precip_download.zip"
-    client.retrieve(dataset, request,target).download()
+
+    client.retrieve(dataset, request, target)
+
+    return target
     

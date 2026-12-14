@@ -4,7 +4,7 @@ import pytest
 from ISWiN.get_photo_id import get_photo_id
 
 
-def smoke_test():
+def test_smoke():
     """
     author: cbfried
     reviewer: adity03
@@ -15,7 +15,7 @@ def smoke_test():
     Yr_list = [2010]
     get_photo_id(latlist,lonlist,Yr_list)
 
-def incomplete_latitude():
+def test_incomplete_latitude():
     """
     author: cbfried
     reviewer: adity03
@@ -28,7 +28,7 @@ def incomplete_latitude():
         get_photo_id(latlist,lonlist,Yr_list)
 
 
-def iowa_1971():
+def test_iowa_1971():
     """
     author: cbfried
     reviewer: adity03
@@ -42,7 +42,7 @@ def iowa_1971():
     np.testing.assert_allclose(len(id_list), 1.)
     np.testing.assert_allclose(id_list['obs_id'][0],30576050)
 
-def bigger_space_more_photos():
+def test_bigger_space_more_photos():
     """
     author: cbfried
     reviewer: adity03

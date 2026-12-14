@@ -6,7 +6,7 @@ import datetime
 import os
 
 
-def get_photos(id_list):
+def get_photos(id_list, data_dir=None):
     """ Starting from the list of photo_ids gotten from get_photo_id.py, download photos from the
  aws hosted iNaturalist open dataset to a unique directory on the user's local machine. 
 
@@ -17,6 +17,9 @@ def get_photos(id_list):
             - obs_id : observation ID
             - photo_id : photo ID
             - extension : photo file extension (e.g. .jpg)
+ data_dir : string, optional
+            the path to the directory the user wants to store their data at
+            if no data_dir is inputed then defaults to saving in the ./data/photos folder
 
 Returns
 -------
@@ -29,10 +32,16 @@ dir_str : string containing the folder path
         raise LookupError('The input id_list is empty. get_photos requires that the id_list is not empty.')
     
 
-    dt_str = datetime.datetime.now().strftime('%Y%m%d%H%M%S') # current time
-    dir_str = os.getenv('HOME') + "/iNat_photos_" + dt_str # unique directory to save photos in (labelled with time)
+    dt_str = datetime.datetime.now().strftime('%Y%m%d%H%M%S%f') # current time
 
-    os.mkdir(dir_str) # make directory for photos
+    if data_dir is None:
+        data_dir = "./data" 
+
+    dir_str = os.path.join(data_dir, "photos", dt_str) # unique directory to save photos in (labelled with time)
+
+    
+    if not os.path.isdir(dir_str):
+        os.makedirs(dir_str) # make directory for photos if one for this time does not already exist
 
     print(str(num_photos) + ' photos to download. setting up directory at ' + dir_str + '...')
 
@@ -55,4 +64,9 @@ dir_str : string containing the folder path
     os.system("cat " + dir_str + "/photo_list.txt" + " | parallel --colsep ' ' aws s3 cp {1} {2} {3}")
 
     print('...download complete.')
+
+    # save id_list in same directory
+    id_list_dir_str = dir_str + "/photos_info.csv"
+    id_list.to_csv(id_list_dir_str, index=False)
+
     return dir_str
