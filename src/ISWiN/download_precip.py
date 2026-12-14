@@ -34,7 +34,7 @@ def get_precip(years=YEARS_DEFAULT, area=AREA_DEFAULT, data_dir=None):
     
     dataset = "satellite-precipitation"
     request = {
-        "variable": ["Precipitation",]
+        "variable": ["Precipitation"],
         "time_aggregation": "monthly_mean",
         "year": years,
         "month": [
