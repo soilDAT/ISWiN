@@ -34,7 +34,7 @@ def get_precip(years=YEARS_DEFAULT, area=AREA_DEFAULT, data_dir=None):
     
     dataset = "satellite-precipitation"
     request = {
-        "variable": "all",
+        "variable": ["Precipitation",]
         "time_aggregation": "monthly_mean",
         "year": years,
         "month": [
@@ -47,10 +47,21 @@ def get_precip(years=YEARS_DEFAULT, area=AREA_DEFAULT, data_dir=None):
         "area": area
     }
 
+    # set the directory, or set it to ./data/precip if no directory given
     if data_dir:
         precip_dir = data_dir + "precip/"
     else:
-        precip_dir = "./data/precip/"
+        if os.path.exists("./data/precip"):
+            precip_dir = "./data/precip/"
+        else:
+            if os.path.exists("./data"):
+                os.mkdir("./data/precip")
+                precip_dir = "./data/precip/"
+            else:
+                os.mkdir("./data")
+                os.mkdir("./data/precip")
+                precip_dir = "./data/precip/"
+
 
     # REQUIRE YEARS TO BE CONITNUOUS RANGE! (put at top)
     precip_filename = "precip_" + str(min(years)) + "-" + str(max(years)) + "_(" + " ".join(map(str, area)) + ").zip" 
