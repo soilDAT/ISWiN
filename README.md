@@ -1,13 +1,137 @@
 # Inferring Soil Water from iNaturalist (ISWiN)
 A tool to acquire soil moisture from iNaturalist photos. 
 
-Contributors List
-- Adity Rani
-- Amy Rude
-- Caleb Fried
-- Lila Perkins
 
 
+## Overview 
+Inferring Soil Water from iNaturalist (ISWiN) is a convolutional neural network (CNN) based model that predicts soil water content from iNaturalist photos and precipitation records. Soil moisture content is important for climate modeling as it influences temperature and humidity through turbulent heat fluxes. However, these datasets are not readily accessible and are quite sparse.  Therefore, we developed this machine learning (ML) model that extracts latent features from iNaturalist photos of plants and uses regional precipitation records to predict soil water content. 
+
+![image](/design/model.png)
+*Diagram of model inputs and design. iNaturalist photos were obtained directly from their website (iNaturalist. Available from https://www.inaturalist.org. Accessed 12/14/26). Precipitation plot obtained from Silber et al. Soil senor image obtained from https://arm.gov/capabilities/instruments/stamp.*
+
+
+## Intended Audience
+This package is designed specifically for the following audiences: 
+
+1) Climate scientists or general researchers interested in using the soil water data
+2) ML researchers interested in benchmarking, testing, our improving our model design.
+3) Individuals interested in using their own plant photos to predict local soil moisture content. 
+
+However, the framework of this model is very modular and will support other intedended users. If our package does not include a functionality you are interested in, please communicate directly with the collaborators. 
+
+NOTE: This package is still in development. Once the package is finalized, we will have all functionalities necessarily to support each intendend audience. 
+
+## Installing the Package
+This package requires Python v. 3.12 or higher. 
+
+Clone the repository from GitHub by running the following command in terminal
+```bash
+git clone git@github.com:soilDAT/ISWiN.git
+```
+
+This repository includes an `environments.yaml` file, which specifies all required packages and versions to be installed by either pip or conda. To create a conda environment according to these specifications, run the follwoing commands from the project root (ISWiN/): 
+
+```bash
+conda env create -f environment.yaml
+conda activate iswin
+```
+
+This environment can also be removed with the following command:
+```bash
+conda remove iswin --all
+```
+
+After the virtual environment is activated, from the top level of the resposity, run 
+```bash
+pip install --no-deps -e
+```
+to install the package. The flag `--no-deps` installs the package without install its dependencies and `-e` installs the package as an editable install. 
+
+## Example Usage
+The following code blocks walk through a simple example of predicting the soil moisture levels for 
+
+- **Region**: Southern Great Plains 
+    - latitude: [30.5, 31], 
+    - longitude: [-100, -99.5] 
+- **Date Range**: 2018
+
+(*Note: latitudes south of the equator and longitudes west of the prime meridian are denoted with negative values*)
+
+First, import all necessary packages
+```python
+from iswin import *
+```
+**DOUBLE CHECK THIS IS CORRECT**
+
+### 1. Load all datasets and package the data for training
+The `data_load` function is used to download and load all datasets (iNaturalist photos, precipitation records, and soil water content) for specified regions and dates. This function reshapes all data to the required input size and normalizes inputs for training. The datasets are split into train, validation, and test sets.
+
+```python
+lat_range = [30.5, 31]      #latitude range
+long_range = [-100, -99.5]  #longitude range
+Yr_list = [2018]            #list of years
+max_pages = 100             #max number of pages to download (50 images per page)
+PHOTO_SHAPE = [224, 224]    #standardized shape for photos
+
+### Load and process the data ###
+
+images, photo_dir, time_ind = data_load(latitude_range = lat_range, 
+        longitude_range = long_range, Yr_list = Yr_list, 
+        max_pages = max_pages, 
+        shape = PHOTO_SHAPE) 
+```
+*UPDATE LATER*
+
+### 2. Training the Model
+*UPDATE LATER*
+
+### 3. Evaluating Model Performance
+*UPDATE LATER*
+
+### (Optional) Download the iNaturalist Dataset
+This section is intended for users only interested in downloading the iNaturalist photos. 
+
+The photos for the specified region and dates are downloaded to a directory `~/iNat_photos_YYYYMMDDHHMMSS` where `YYYYMMDDHHMMSS` specifies the date and time of download. 
+
+```python
+lat_range = [30.5, 31]      #latitude range
+long_range = [-100, -99.5]  #longitude range
+Yr_list = [2018]            #list of years
+max_pages = 100             #max number of pages to download (50 images per page)
+
+### get the photo ID for all images of plantae in the specified region and time ###
+id_list = get_photo_id(latitude_range = lat_range, 
+    longitude_range = long_range, Yr_list = Yr_list, 
+    max_pages = max_pages) 
+
+### save the images to a time-stamped directory ###
+photo_dir = get_photos(id_list) 
+
+```
+## Contributors
+This repository contains the final project for the Unversity of Washington course *Software Development For Data Scientists (CSE583)*. The contributors are listed below:
+
+- Adity Rani (Department of Informatices): 
+    - [insert blurb about specific contribution]
+- Amy Rude (Department of Applied Mathematics): 
+    - [insert blurb about specific contribution]
+- Caleb Fried (Department of Atmospheric and Climate Science): 
+    - [insert blurb about specific contribution]
+- Lila Perkins (Department of Applied Mathematics): 
+    - [insert blurb about specific contribution]
+
+## Generative AI Statement
+Our group collectively decided not to use generative AI for any structual part of this assignment. The Google search AI overview was used for some syntax help when coding up the data loading functions.   
+
+## Citations
+Silber, Israel, et al. "Synthesis of ARM User Facility Surface Rainfall Datasets to Construct a Best Estimate Value Added Product (PrecipBE)." Atmospheric Measurement Techniques 19.2 (2026): 485-506.
+
+
+
+
+
+
+## TO-DO List
 
 **TODO - things we need to add to the README:**
 
