@@ -30,18 +30,18 @@ Contributors List
   - [ ] check what we need outputed for `model.py`
     - [ ] add a `build_dataset` function that formats the data (photos, precip, labels from ARM, etc.) into an east form for `model.py`
 - [ ] `download_photos.py` 
-  - [ ] save data into a `./data/` directory instead of to the user's home directory (if possible)
+  - [X] save data into a `./data/` directory instead of to the user's home directory (if possible)
   - [ ] add a cleanup function to delete photos after they are used
-  - [ ] remove (?) `f1.closed` (this is a ruff linter issue but not entirely sure how we go about fixing it)
+  - [X] remove (?) `f1.closed` (this is a ruff linter issue but not entirely sure how we go about fixing it) <- made it into a raise error statement (should make a test for it now though)
 - [ ] `download_precip.py` 
   - [ ] add docstring
   - [ ] add inputs to the `get_precip` function
   - [ ] fix API key 
-  - [ ] add a `data_dir` input (this is if we add a way to not save the photos in the user home directory)
+  - [X] add a `data_dir` input (this is if we add a way to not save the photos in the user home directory)
 - [ ] `get_photo_id.py`
   - [ ] change from ISWiN... import * to from ISWiN... import function (for style reasons)
   - [ ] remove TODO add input tests to the `get_photo_id` function
-  - [ ] delete `client = iNatClient()` (this is a ruff linter issue)
+  - [X] delete `client = iNatClient()` (this is a ruff linter issue)
   - [ ] save lat and lon in addition to `place_guess` (i think we need to do this for ARM)
 - [ ] `model.py`
   - [ ] write baseline model on precip data only
@@ -52,7 +52,7 @@ Contributors List
   - [ ] `download_arm.py`
   - [ ] `eval_model.py`
 - [ ] TEST
-  - [ ] send downloaded photos for test to a `test/data` dir instead of the users home dir
+  - [X] send downloaded photos for test to a `tmp_path` directory with pytest instead of the users home dir
   - [ ] add `test_get_photo_id_checks.py` into `test_get_photo_id.py` (one test file per code file) (DO NOT DO THIS UNTIL THEY GRADE HW3)
   - [ ] `test_data_loader.py`
     - [ ] change from ISWiN... import * to from ISWiN... import function (for style reasons)
@@ -65,7 +65,7 @@ Contributors List
     - [ ] add `pillow` (used in `data_loader`)
   - [ ] `testsuite.yaml`
   - [ ] `.gitignore`
-      - [ ] add `test/data` 
+      - [X] add `test/data` <- don't need this anymore because we can user `tmp_path` from pytest
   - [ ] when we are "finished", we need to try and load/run the package in a new blank environment
 - [ ] DESIGN
   - [ ] need to finish/check `consitution.md`
