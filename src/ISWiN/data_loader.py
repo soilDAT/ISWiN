@@ -1,10 +1,11 @@
 import os
-
 import numpy as np
 from PIL import Image  #TO-DO: need to add to conda env (pillow)
 import zipfile # don't need to add to conda env bc requires no external installations
 import xarray as xr #TODO add this to conda env ALSO NEED netCDF4 (for some reason pip failed for this so i needed to use conda)
 import matplotlib.pyplot as plt
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
 
 from iswin.download_photos import get_photos
 from iswin.download_precip import get_precip
@@ -49,70 +50,47 @@ def photo_reshape(photo_dir, shape = PHOTO_SHAPE):
         raise LookupError('There are no images in the photo directory specified.')
     return images
 
-def sort_time(id_list):
+def sort_photos(id_list, images, Yr_list, shape):
     """
-    This function sorts the indices according to the dates of the photos.
+    This function sorts iNaturalist photos according to month.
 
     Parameters
     ----------
     id_list (datafram):
         dataframe containing identification information for downloaded photos dataset. 
 
-    Output
-    -----------------------
-    time_arr (ndarray):
-        list of indices corresponding to chronological timestamps
-
-    """
-    dates_df = id_list['date']
-    dates_sorted = dates_df.sort_values()
-    print('sorted',dates_sorted)
-    indices = np.array(dates_sorted.index)
-
-    return indices
-
-
-def precip_unzip(precip_file, dest_folder):
-    """
-    This function unzips the saved precipitation files and loads them into lists organized by month.
-
-    Parameters
-    ----------
-    precip_file (str):
-        zipped folder containing the precipitation data
-
-    dest_folder (str):
-        folder dir specifying location for unzipped .nc4 precipitation files
+    images (list):
+        list containing n iNaturalist photos obtained from the id_list
         
-    Output
-    -----------------------
-    precip_array (list):
-        list of length 12 (month) containing monthly averages of precip data
-    
-    dimensions (list):
-        list of length 12 (month) containing dimensions [n_lat, n_long] of the precipitation data
-
+    Output 
+    ----------------------
+    photos (dict):
+        dictionary with photos for each month (keys denote month. ie 1 = Jan, ..., 12 = Dec)
     """
-    with zipfile.ZipFile(precip_file, 'r') as zip_ref:
-        zip_ref.extractall(dest_folder)
+    id_list['date'] = pd.to_datetime(id_list['date'])
+    indices = []
+    sorted_photos = {}
+    for yr in Yr_list:
+        df_year = id_list[id_list['date'].dt.year == yr].sort_values(by ='date')
+        for mth in range(1,13):
+            date_label = pd.to_datetime(f'{yr}-{mth}')
+            df_mth = df_year[df_year['date'].dt.month == mth].sort_values(by ='date')
+            indices.append(np.array(df_mth.index))
 
-    #open and inspect the nc4 files
-    precip_array = []
-    dimensions = []
-    for k, file in enumerate(os.listdir(dest_folder)):
-            if file.endswith((".nc4")): 
-                ds = xr.open_dataset(os.path.join(dest_folder,file))
-                precip = ds['sat_gauge_precip']
-                precip_vals = precip.values
-                n_t, n_long, n_lat = precip_vals.shape
-                precip_array.append(precip_vals.reshape(n_long, n_lat))
-                dimensions.append([n_long, n_lat])
-    return precip_array, dimensions
+    photos = {}
+    images = np.array(images).copy()
+    for k, index in enumerate(indices):
+        if len(index) == 0:
+            photos[f'{k+1}'] = np.zeros((3, shape[0], shape[1]))
+
+        else:
+            photo_subset = images[index]
+            photos[f'{k+1}'] = photo_subset
+    return photos
 
 
-
-
-def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, shape = PHOTO_SHAPE, data_dir = None):
+def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, 
+              shape = PHOTO_SHAPE, data_dir = None, val_months = [7], test_months = [3]):
     """
     This function loads the iNaturalist photos and the precipitation data 
     for the region and dates selected. It reshapes the dataset using a spline to match the 
@@ -150,30 +128,69 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, shape = PHO
         Indices of observations sorted by date.
     
     """
-    #------------- Obtain the iNaturalist Photos -----------------
+    # #------------- Obtain the iNaturalist Photos -----------------
     # id_list = get_photo_id(latitude_range, longitude_range, Yr_list, max_pages = max_pages) # obtain the photo id list
     # photo_dir = get_photos(id_list, data_dir=data_dir) #save the images to a time-stamped directory
 
-    # #------------- Reshape the photos to specified dimensions -----------------
+    # # #------------- Reshape the photos to specified dimensions -----------------
     # images = photo_reshape(photo_dir, shape)
-    # print(id_list['date'])
+
     # #------------- Load the time of photos -----------------------
-    # time_ind = sort_time(id_list)
-    # print(time_ind)
+    # photos = sort_photos(id_list, images, Yr_list=Yr_list, shape = shape)
 
-    # # ------------- get the precip data -----------------------
-    # area = [max(latitude_range), min(longitude_range), min(latitude_range), max(longitude_range)]
-    # precip_file = get_precip(Yr_list, area, data_dir=data_dir)
-    # dest_folder = precip_file[:-4]
-    # precip_array, dimensions = precip_unzip(precip_file=precip_file, dest_folder=dest_folder)
-
+    # ------------- get the precip data -----------------------
+    area = [max(latitude_range), min(longitude_range), min(latitude_range), max(longitude_range)]
+    precip_file = get_precip(Yr_list, area, data_dir=data_dir)
+    ds = xr.open_dataset(precip_file)
+    precip = ds['tp']
+    precip_values = precip.values
+    n_t, n_lat, n_long = precip_values.shape
+    
     # ------------- get the soil moisture data -----------------------
     soil = load_arm()
-    print(soil)
-    #------------- package data for model -----------------------
+    soil['month'] = pd.to_datetime(soil['month'])
+    soil_data = np.zeros((12*len(Yr_list)))
+
+    for k, yr in enumerate(Yr_list):
+        soil_year = soil[soil['month'].dt.year == yr].sort_values(by = 'month')
+        soil_data[k*12:(k+1)*12] = soil_year['soil_moisture']
+
+    #------------- package data for kernel regression ---------------------------
+    ## kernel ridge requires data in the form (n_samples, n_features) and output of the form (n_samples)
+    # process the input
+    kernel_data = {}
+    X_data = precip_values.reshape(12*len(Yr_list), -1)  # n_samples: number of months, n_features: number of coordinate points (flattened)
+    all_months = np.arange(1, 12*len(Yr_list)+1) #list out the months (not by index)
+    train_months = np.delete(all_months, test_months) - 1 #remove the test months and subtract by 1 to go back to indices
+    kernel_data['X_data'] = X_data
+    kernel_data['all_months'] = all_months
+    kernel_data['train_months'] = train_months 
+    kernel_data['test_months'] = test_months
+
+    sc_X = StandardScaler()
+    X_train = X_data[train_months, :]
+    kernel_data['X_train'] = sc_X.fit_transform(X_train)
+    X_test = X_data[test_months, :]
+    kernel_data['X_test'] = sc_X.transform(X_test)
+
+    #process the output
+    sc_Y = StandardScaler()
+    Y_data = soil_data
+    kernel_data['Y_data'] = Y_data
+    Y_train = Y_data[train_months]
+    kernel_data['Y_train'] = sc_Y.fit_transform(Y_train.reshape(-1,1))
+    Y_test = Y_data[test_months]
+    kernel_data['Y_test'] = sc_Y.transform(Y_test.reshape(-1,1))
+
+    kernel_data['X_scaler'] = sc_X
+    kernel_data['Y_scaler'] = sc_Y
+
+
+    return kernel_data
+
     # TODO
     
-    # return images, photo_dir, time_ind
+    # return photos, precip_values, soil_data, photo_dir
 
 
 # if __name__ == "__main__":
@@ -184,7 +201,7 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, shape = PHO
 
 
 # ## just run python src/iswin/data_loader.py from home dir in terminal to test the above
-lat_range = [29.0,30]
-long_range = [-100,-99]
+lat_range = [36,37]
+long_range = [-98,-97]
 Yr = [2024]
 data_load(latitude_range=lat_range, longitude_range = long_range,Yr_list=Yr, max_pages = 1)

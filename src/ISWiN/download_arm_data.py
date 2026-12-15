@@ -29,10 +29,10 @@ def load_arm(filename="ARM_SGP_soilmoisture.csv", data_dir=None):
 
     # change time to utc
     arm_df["utc_time"] = pd.to_datetime(arm_df["base_time"] + arm_df["time_offset"], unit="s", utc=True)
+    print(arm_df["utc_time"])
 
     # only use the shallowest depth for soil moisture because photos only see the surface
     arm_df["sm_shallow"] = [json.loads(data)[0] for data in arm_df["soil_specific_water_content_east"]]
-    
     arm_df = arm_df[(arm_df["sm_shallow"] != -9999)] # -9999 is the filler for sm in arm dataset so we don't want to include it
 
     
