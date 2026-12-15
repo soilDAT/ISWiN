@@ -157,6 +157,16 @@ https://www.geeksforgeeks.org/deep-learning/implementing-recurrent-neural-networ
   - [X] put the last four lines into a `if __main__` statment
   - [ ] check what we need outputed for `model.py`
     - [ ] add a `build_dataset` function that formats the data (photos, precip, labels from ARM, etc.) into an east form for `model.py`
+    ```
+    # ASSUMING FINAL DATA FORMAT 
+    train_df = pd.DataFrame({
+    "month" : YYYY-MM
+    "photo_paths" : list (photos taken in YYYY-MM within +- 1 deg lat lon of E13 ARM data site)
+    "n_photos" : int (number of photos)
+    "precip" : float (avg precip in YYYY-MM)
+    "soil_moisture" : float in [0, 1] (soil moisture as a percentage avd in YYYY-MM)
+    })
+    ```
 - [ ] `download_photos.py` 
   - [X] save data into a `./data/` directory instead of to the user's home directory (if possible)
   - [ ] add a cleanup function to delete photos after they are used
@@ -172,10 +182,11 @@ https://www.geeksforgeeks.org/deep-learning/implementing-recurrent-neural-networ
   - [X] delete `client = iNatClient()` (this is a ruff linter issue)
   - [ ] save lat and lon in addition to `place_guess` (i think we need to do this for ARM)
 - [ ] `model.py`
-  - [ ] write baseline model on precip data only
+  - [ ] write rnn for precip 
     - [ ] add docstring
-  - [ ] write full model with photos
+  - [ ] write write cnn for photos
     - [ ] add docstring
+  - [ ] combine precip and photos
 - [ ] NEW components (in importance order)
   - [ ] `download_arm.py`
   - [ ] `eval_model.py`
