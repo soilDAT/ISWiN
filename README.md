@@ -189,8 +189,9 @@ https://www.geeksforgeeks.org/deep-learning/implementing-recurrent-neural-networ
   - [ ] test files for new component files
 - [ ] administrative (?) files
   - [ ] `pyproject.toml`
+      - [ ] update dependencies (should be same as pkgs in `environment.yaml`
   - [ ] `environment.yaml`
-    - [ ] add `pillow` (used in `data_loader`)
+    - [X] add `pillow` (used in `data_loader`)
   - [ ] `testsuite.yaml`
   - [ ] `.gitignore`
       - [X] add `test/data` <- don't need this anymore because we can user `tmp_path` from pytest
