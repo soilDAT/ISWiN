@@ -123,9 +123,13 @@ This repository contains the final project for the Unversity of Washington cours
 ## Generative AI Statement
 Our group collectively decided not to use generative AI for any structural part of this assignment. The Google search AI overview was used for some syntax help when coding up the data loading functions and for understanding errors.   
 
+
+
 ## Citations
 Silber, Israel, et al. "Synthesis of ARM User Facility Surface Rainfall Datasets to Construct a Best Estimate Value Added Product (PrecipBE)." Atmospheric Measurement Techniques 19.2 (2026): 485-506.
 
+Lila followed this tutorial (should we include in citations?)
+https://www.geeksforgeeks.org/deep-learning/implementing-recurrent-neural-networks-in-pytorch/
 
 
 
