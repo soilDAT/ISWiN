@@ -18,3 +18,4 @@ dependencies:
   - cdsapi
   - awscli
   - pyinaturalist
+  - act-atmos
