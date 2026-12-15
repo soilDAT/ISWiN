@@ -111,7 +111,7 @@ photo_dir = get_photos(id_list)
 ## Contributors
 This repository contains the final project for the Unversity of Washington course *Software Development For Data Scientists (CSE583)*. The contributors are listed below:
 
-- Adity Rani (Department of Informatices): 
+- Adity Rani (Department of Information Management): 
     - [insert blurb about specific contribution]
 - Amy Rude (Department of Applied Mathematics): 
     - [insert blurb about specific contribution]
