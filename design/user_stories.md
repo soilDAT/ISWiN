@@ -219,7 +219,7 @@ Bryce does not have software engineering experience and does all his data analys
 Griffin is our rival researcher.
 </mark>
 <mark style="background-color: #76db7a;">
-Griffin wants to sabatoge team ISWiNs research progess.
+Griffin wants to sabatoge team ISWiNs research progress.
 </mark>
 <mark style="background-color: #90CAF9;">
 Griffin wants to be able to alter the machine learning model and make it less accurate.
