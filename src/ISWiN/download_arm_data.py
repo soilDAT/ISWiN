@@ -20,7 +20,7 @@ def load_arm(filename="ARM_SGP_soilmoisture.csv", data_dir=None):
     if data_dir is None:
         data_dir = "./data"
 
-    arm_path = os.path.join(data_dir, "arm", filename)
+    arm_path = os.path.join(data_dir, "ARM_data", filename)
 
     if not os.path.isfile(arm_path):
         raise FileNotFoundError("ARM data not found. Download it at https://drive.google.com/drive/folders/1RWNin6ktv8cZabuYMAHSZWfc1GIAei7E?usp=sharing")

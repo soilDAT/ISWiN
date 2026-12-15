@@ -64,7 +64,9 @@ def get_precip(years=YEARS_DEFAULT, area=AREA_DEFAULT, data_dir=None):
 
 
     # REQUIRE YEARS TO BE CONITNUOUS RANGE! (put at top)
-    precip_filename = "precip_" + str(min(years)) + "-" + str(max(years)) + "_(" + " ".join(map(str, area)) + ").zip" 
+    area_str = map(str, area)
+
+    precip_filename = "precip_" + str(min(years)) + "-" + str(max(years)) + "_(" + " ".join(map(str, area)).replace(" ","_" ) + ").zip" 
 
     target = precip_dir + precip_filename
 

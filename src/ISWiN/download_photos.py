@@ -57,8 +57,9 @@ def get_photos(id_list, data_dir=None):
             f1.write(aws_str + photo_str_1 + ' ' + dir_str + '/' + photo_str_2 + ' --no-sign-request') #write commands to file
             if i < (len(id_list)-1):
                 f1.write('\n') # new line except final entry
-    if f1.closed:
-        raise AssertionError('the photo_list.txt file in download_photos.py did not get closed') # make sure file is closed
+    f1.closed
+    # if f1.closed:
+    #     raise AssertionError('the photo_list.txt file in download_photos.py did not get closed') # make sure file is closed
 
     # this code then downloads every photo in photo_list.txt from AWS
     # downloading done in parallel for speed; columns separate the three inputs to aws s3 cp (file path, target path, creds)

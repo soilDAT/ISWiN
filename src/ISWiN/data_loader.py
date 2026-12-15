@@ -2,10 +2,14 @@ import os
 
 import numpy as np
 from PIL import Image  #TO-DO: need to add to conda env (pillow)
+import zipfile # don't need to add to conda env bc requires no external installations
+import xarray as xr #TODO add this to conda env ALSO NEED netCDF4 (for some reason pip failed for this so i needed to use conda)
+import matplotlib.pyplot as plt
 
-from ISWiN.download_photos import get_photos
-from ISWiN.download_precip import get_precip
-from ISWiN.get_photo_id import get_photo_id
+from iswin.download_photos import get_photos
+from iswin.download_precip import get_precip
+from iswin.get_photo_id import get_photo_id
+from iswin.download_arm_data import load_arm
 
 PHOTO_SHAPE = [224, 224]
 
@@ -68,6 +72,46 @@ def sort_time(id_list):
     return indices
 
 
+def precip_unzip(precip_file, dest_folder):
+    """
+    This function unzips the saved precipitation files and loads them into lists organized by month.
+
+    Parameters
+    ----------
+    precip_file (str):
+        zipped folder containing the precipitation data
+
+    dest_folder (str):
+        folder dir specifying location for unzipped .nc4 precipitation files
+        
+    Output
+    -----------------------
+    precip_array (list):
+        list of length 12 (month) containing monthly averages of precip data
+    
+    dimensions (list):
+        list of length 12 (month) containing dimensions [n_lat, n_long] of the precipitation data
+
+    """
+    with zipfile.ZipFile(precip_file, 'r') as zip_ref:
+        zip_ref.extractall(dest_folder)
+
+    #open and inspect the nc4 files
+    precip_array = []
+    dimensions = []
+    for k, file in enumerate(os.listdir(dest_folder)):
+            if file.endswith((".nc4")): 
+                ds = xr.open_dataset(os.path.join(dest_folder,file))
+                precip = ds['sat_gauge_precip']
+                precip_vals = precip.values
+                n_t, n_long, n_lat = precip_vals.shape
+                precip_array.append(precip_vals.reshape(n_long, n_lat))
+                dimensions.append([n_long, n_lat])
+    return precip_array, dimensions
+
+
+
+
 def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, shape = PHOTO_SHAPE, data_dir = None):
     """
     This function loads the iNaturalist photos and the precipitation data 
@@ -107,32 +151,40 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, shape = PHO
     
     """
     #------------- Obtain the iNaturalist Photos -----------------
-    id_list = get_photo_id(latitude_range, longitude_range, Yr_list, max_pages = max_pages) # obtain the photo id list
-    photo_dir = get_photos(id_list, data_dir=data_dir) #save the images to a time-stamped directory
+    # id_list = get_photo_id(latitude_range, longitude_range, Yr_list, max_pages = max_pages) # obtain the photo id list
+    # photo_dir = get_photos(id_list, data_dir=data_dir) #save the images to a time-stamped directory
 
-    #------------- Reshape the photos to specified dimensions -----------------
-    images = photo_reshape(photo_dir, shape)
-    print(id_list['date'])
-    #------------- Load the time of photos -----------------------
-    time_ind = sort_time(id_list)
-    print(time_ind)
+    # #------------- Reshape the photos to specified dimensions -----------------
+    # images = photo_reshape(photo_dir, shape)
+    # print(id_list['date'])
+    # #------------- Load the time of photos -----------------------
+    # time_ind = sort_time(id_list)
+    # print(time_ind)
 
-    #------------- get the precip data -----------------------
-    #area = [max(latitude_range), min(longitude_range, min(latitude_range), max(longitude_range)]
-    #precip_file = get_precip(Yr_list, area, data_dir=data_dir)
+    # # ------------- get the precip data -----------------------
+    # area = [max(latitude_range), min(longitude_range), min(latitude_range), max(longitude_range)]
+    # precip_file = get_precip(Yr_list, area, data_dir=data_dir)
+    # dest_folder = precip_file[:-4]
+    # precip_array, dimensions = precip_unzip(precip_file=precip_file, dest_folder=dest_folder)
 
+    # ------------- get the soil moisture data -----------------------
+    soil = load_arm()
+    print(soil)
     #------------- package data for model -----------------------
     # TODO
     
-    return images, photo_dir, time_ind
+    # return images, photo_dir, time_ind
 
 
-if __name__ == "__main__":
-    lat_range = [29.02,29.07]
-    long_range = [-100,-95]
-    Yr = [2024]
-    data_load(latitude_range=lat_range, longitude_range=long_range, Yr_list=Yr, max_pages=1)
+# if __name__ == "__main__":
+#     lat_range = [29.02,29.07]
+#     long_range = [-100,-95]
+#     Yr = [2024]
+#     data_load(latitude_range=lat_range, longitude_range=long_range, Yr_list=Yr, max_pages=1)
 
 
 # ## just run python src/iswin/data_loader.py from home dir in terminal to test the above
-# data_reshape([0,1], [0,1], [2025])
+lat_range = [29.0,30]
+long_range = [-100,-99]
+Yr = [2024]
+data_load(latitude_range=lat_range, longitude_range = long_range,Yr_list=Yr, max_pages = 1)
