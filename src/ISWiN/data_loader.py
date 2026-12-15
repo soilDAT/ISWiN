@@ -1,6 +1,8 @@
 import os
+
 import numpy as np
 from PIL import Image  #TO-DO: need to add to conda env (pillow)
+
 from ISWiN.download_photos import get_photos
 from ISWiN.download_precip import get_precip
 from ISWiN.get_photo_id import get_photo_id
