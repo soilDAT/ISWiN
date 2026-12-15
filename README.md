@@ -123,9 +123,13 @@ This repository contains the final project for the Unversity of Washington cours
 ## Generative AI Statement
 Our group collectively decided not to use generative AI for any structural part of this assignment. The Google search AI overview was used for some syntax help when coding up the data loading functions and for understanding errors.   
 
+
+
 ## Citations
 Silber, Israel, et al. "Synthesis of ARM User Facility Surface Rainfall Datasets to Construct a Best Estimate Value Added Product (PrecipBE)." Atmospheric Measurement Techniques 19.2 (2026): 485-506.
 
+Lila followed this tutorial (should we include in citations?)
+https://www.geeksforgeeks.org/deep-learning/implementing-recurrent-neural-networks-in-pytorch/
 
 
 
@@ -185,8 +189,9 @@ Silber, Israel, et al. "Synthesis of ARM User Facility Surface Rainfall Datasets
   - [ ] test files for new component files
 - [ ] administrative (?) files
   - [ ] `pyproject.toml`
+      - [ ] update dependencies (should be same as pkgs in `environment.yaml`
   - [ ] `environment.yaml`
-    - [ ] add `pillow` (used in `data_loader`)
+    - [X] add `pillow` (used in `data_loader`)
   - [ ] `testsuite.yaml`
   - [ ] `.gitignore`
       - [X] add `test/data` <- don't need this anymore because we can user `tmp_path` from pytest
