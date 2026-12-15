@@ -32,19 +32,21 @@ def get_precip(years=YEARS_DEFAULT, area=AREA_DEFAULT, data_dir=None):
     # TODO value error if years is not continuous 
     # [2017, 2016, 2015] ok but [2015, 2017] not ok
     
-    dataset = "satellite-precipitation"
+    dataset = "reanalysis-era5-land-monthly-means"
     request = {
-        "variable": ["Precipitation"],
-        "time_aggregation": "monthly_mean",
-        "year": years,
-        "month": [
-            "01", "02", "03",
-            "04", "05", "06",
-            "07", "08", "09",
-            "10", "11", "12"
-        ],
-        "version": ["v3_3"],
-        "area": area
+    "product_type": ["monthly_averaged_reanalysis"],
+    "variable": ["total_precipitation"],
+    "year": years,
+    "month": [
+        "01", "02", "03",
+        "04", "05", "06",
+        "07", "08", "09",
+        "10", "11", "12"
+    ],
+    "time": ["00:00"],
+    "data_format": "netcdf",
+    "download_format": "unarchived",
+    "area": area
     }
 
     # set the directory, or set it to ./data/precip if no directory given
