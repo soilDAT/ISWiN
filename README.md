@@ -29,7 +29,7 @@ Clone the repository from GitHub by running the following command in terminal
 git clone git@github.com:soilDAT/ISWiN.git
 ```
 
-This repository includes an `environments.yaml` file, which specifies all required packages and versions to be installed by either pip or conda. To create a conda environment according to these specifications, run the follwoing commands from the project root (ISWiN/): 
+This repository includes an `environment.yaml` file, which specifies all required packages and versions to be installed by either pip or conda. To create a conda environment according to these specifications, run the follwoing commands from the project root (ISWiN/): 
 
 ```bash
 conda env create -f environment.yaml
