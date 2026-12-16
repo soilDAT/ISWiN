@@ -6,6 +6,9 @@ import xarray as xr #TODO add this to conda env ALSO NEED netCDF4 (for some reas
 import matplotlib.pyplot as plt
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
+import torch
+from torch.utils.data import TensorDataset, DataLoader
+
 
 from iswin.download_photos import get_photos
 from iswin.download_precip import get_precip
@@ -65,7 +68,8 @@ def sort_photos(id_list, images, Yr_list, shape):
     Output 
     ----------------------
     photos (dict):
-        dictionary with photos for each month (keys denote month. ie 1 = Jan, ..., 12 = Dec)
+        dictionary with photos for each month (keys denote month. ie 1 = Jan, ..., 12 = Dec; 
+        for second year, Jan starts with 13 )
     """
     id_list['date'] = pd.to_datetime(id_list['date'])
     indices = []
@@ -90,7 +94,8 @@ def sort_photos(id_list, images, Yr_list, shape):
 
 
 def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, 
-              shape = PHOTO_SHAPE, data_dir = None, val_months = [7], test_months = [3]):
+              shape = PHOTO_SHAPE, data_dir = None, val_months = [7], test_months = [3], 
+              batch_size = 10):
     """
     This function loads the iNaturalist photos and the precipitation data 
     for the region and dates selected. It reshapes the dataset using a spline to match the 
@@ -128,15 +133,16 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5,
         Indices of observations sorted by date.
     
     """
-    # #------------- Obtain the iNaturalist Photos -----------------
-    # id_list = get_photo_id(latitude_range, longitude_range, Yr_list, max_pages = max_pages) # obtain the photo id list
-    # photo_dir = get_photos(id_list, data_dir=data_dir) #save the images to a time-stamped directory
+    #------------- Obtain the iNaturalist Photos -----------------
+    id_list = get_photo_id(latitude_range, longitude_range, Yr_list, max_pages = max_pages) # obtain the photo id list
+    photo_dir = get_photos(id_list, data_dir=data_dir) #save the images to a time-stamped directory
 
-    # # #------------- Reshape the photos to specified dimensions -----------------
-    # images = photo_reshape(photo_dir, shape)
+    # #------------- Reshape the photos to specified dimensions -----------------
+    images = photo_reshape(photo_dir, shape)
+    num_photo = len(images)
 
-    # #------------- Load the time of photos -----------------------
-    # photos = sort_photos(id_list, images, Yr_list=Yr_list, shape = shape)
+    #------------- Load the time of photos -----------------------
+    photos = sort_photos(id_list, images, Yr_list=Yr_list, shape = shape)
 
     # ------------- get the precip data -----------------------
     area = [max(latitude_range), min(longitude_range), min(latitude_range), max(longitude_range)]
@@ -155,7 +161,7 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5,
         soil_year = soil[soil['month'].dt.year == yr].sort_values(by = 'month')
         soil_data[k*12:(k+1)*12] = soil_year['soil_moisture']
 
-    #------------- package data for kernel regression ---------------------------
+    # ------------- package data for kernel regression ---------------------------
     ## kernel ridge requires data in the form (n_samples, n_features) and output of the form (n_samples)
     # process the input
     kernel_data = {}
@@ -185,10 +191,48 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5,
     kernel_data['X_scaler'] = sc_X
     kernel_data['Y_scaler'] = sc_Y
 
+    # ------------- package data for CNN Model ---------------------------
+    ## for a CNN we commonly use datasets with dimensions (batch_size, channels, height, width)
+    Xdata = np.zeros((num_photo, 3, shape[0], shape[1]))
+    Xkey = np.zeros(num_photo)
+    Ydata = np.zeros((num_photo))
 
-    return kernel_data
+    count = 0
+    for mt in all_months:
+        images = photos[f'{mt}']
+        if np.linalg.norm(images[0]) <=1e-6:
+            print(f'No images for Month {mt}')
+        else:
+            num_i = len(images)
+            for z in range(num_i):
+                Xdata[count] = images[z].reshape(3, 224, 224)
+                Xkey[count] = mt
+                Ydata[count] = soil_data[mt-1]
+                count+=1
 
-    # TODO
+    ## split the data into train and test (later expand to validation)
+    cnn_data = {}
+    sc = StandardScaler()
+    train_ind = np.where(np.isin(Xkey, train_months+1))[0]
+    cnn_data['X_train'] = torch.tensor(Xdata[train_ind, :, :,:], dtype=torch.float32)
+    cnn_data['Y_train'] = torch.tensor(sc.fit_transform(Ydata[train_ind].reshape(-1,1)),  dtype=torch.float32)
+    cnn_data['keys_train'] = Xkey[train_ind]
+
+    test_ind = np.where(np.isin(Xkey, test_months))[0]
+    cnn_data['X_test'] = torch.tensor(Xdata[test_ind, :, :, :],  dtype=torch.float32)
+    cnn_data['Y_test'] = torch.tensor(sc.transform(Ydata[test_ind].reshape(-1,1)),  dtype=torch.float32)
+    cnn_data['keys_test'] = Xkey[test_ind]
+
+    cnn_data['n_train'] = len(train_ind)
+    cnn_data['n_test'] = len(test_ind)
+    cnn_data['sc'] = sc
+    cnn_data['all_months'] = all_months
+    cnn_data['train_months'] = train_months 
+    cnn_data['test_months'] = test_months   
+    cnn_data['gt'] = soil_data 
+    
+    return kernel_data, cnn_data
+
     
     # return photos, precip_values, soil_data, photo_dir
 
@@ -204,4 +248,4 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5,
 lat_range = [36,37]
 long_range = [-98,-97]
 Yr = [2024]
-data_load(latitude_range=lat_range, longitude_range = long_range,Yr_list=Yr, max_pages = 1)
+# data_load(latitude_range=lat_range, longitude_range = long_range,Yr_list=Yr, max_pages = 1)

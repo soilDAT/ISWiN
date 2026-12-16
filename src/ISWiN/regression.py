@@ -11,7 +11,7 @@ from iswin.data_loader import data_load
 lat_range = [36,37]
 long_range = [-98,-97]
 Yr = [2023, 2024]
-kernel_data = data_load(latitude_range=lat_range, longitude_range=long_range, Yr_list=Yr, max_pages = 1, test_months=[3, 7, 21])
+kernel_data, cnn_data = data_load(latitude_range=lat_range, longitude_range=long_range, Yr_list=Yr, max_pages = 1, test_months=[3, 7, 21])
 
 def kernel_regression(kernel_data, latitude_range = lat_range, longitude_range = long_range, Yr_list = Yr):
     """
@@ -22,16 +22,29 @@ def kernel_regression(kernel_data, latitude_range = lat_range, longitude_range =
     kernel_data (dict): 
         dictionary output from the data_load function containing the scaled train and test datasets. 
 
+    latitude_range (list or ndarray): 
+            list of two int or floats latitude bounds for observations.
+    
+    longitude_range (list or ndarray):
+        list of two int or floats longitute bounds for observations. 
+
+    Yr_list (list or ndarray):
+        list of years for included observations.
     
     Output
     ------------------
-    images (list):
-        List of resized and normalized photos stored as ndarrays.
+    train_pred_scaled (ndarray):
+        predicted training soil moisture levels 
+    
+    test_pred_scaled (ndarray):
+        predicted testing soil moisture levels
+    
+    save_dir (str):
+        path to saved figure
     """
 
 
     # --------------------- Use the training data to train the KRR ---------------------
-
     param_grid = {
         "alpha": [1e-9, 1e-8, 1e-7, 1e-6, 1e-5, 1e-4, 1e-3],
         "kernel": ["rbf", "poly"],
@@ -57,7 +70,6 @@ def kernel_regression(kernel_data, latitude_range = lat_range, longitude_range =
 
 
     # --------------------- Plotting the Data ---------------------
-
     months = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12']
     months_extd = months * int(len(kernel_data['Y_data'])/12)
     train_pred_scaled = kernel_data['Y_scaler'].inverse_transform(train_pred)
@@ -75,5 +87,7 @@ def kernel_regression(kernel_data, latitude_range = lat_range, longitude_range =
     save_dir = f'results/lat-{latitude_range}_long-{longitude_range}_year-{Yr_list}_kernel.png'
     plt.savefig(save_dir, dpi = 300, transparent = True)
     plt.show()
+
+    return train_pred_scaled, test_pred_scaled, save_dir
 
 kernel_regression(kernel_data)
