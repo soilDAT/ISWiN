@@ -210,7 +210,7 @@ https://www.geeksforgeeks.org/deep-learning/implementing-recurrent-neural-networ
 - [ ] DESIGN
   - [ ] need to finish/check `consitution.md`
   - [ ] finish candidate components in issues
-    - [ ] issue #31 (export soil moisture) 
+    - [X] issue #31 (export soil moisture) 
       - whole thing
     - [ ] issue #30 (save/load model)
       - whole thing
@@ -222,13 +222,13 @@ https://www.geeksforgeeks.org/deep-learning/implementing-recurrent-neural-networ
       - whole thing
     - [X] issue #13 (download iNaturalist metadata)
       - whole thing
-    - [ ] issue #12 (download precip data)
+    - [X] issue #12 (download precip data)
       - whole thing
     - [ ] issue #32 (evaluate ML model)
       - just tests
     - [ ] issue #15 (train ML model)
       - just test
-    - [ ] issue #11 (download ARM training data)
+    - [X] issue #11 (download soil moisture training data)
       - just tests
     - [X] issue #34 (process user photos) 
       - whole thing
