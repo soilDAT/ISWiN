@@ -230,7 +230,7 @@ https://www.geeksforgeeks.org/deep-learning/implementing-recurrent-neural-networ
       - just test
     - [ ] issue #11 (download ARM training data)
       - just tests
-    - [ ] issue #34 (process user photos) 
+    - [X] issue #34 (process user photos) 
       - whole thing
     - [ ] issue #33 (visualize soil moisture)
       - whole thing
