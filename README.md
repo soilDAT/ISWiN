@@ -232,7 +232,7 @@ https://www.geeksforgeeks.org/deep-learning/implementing-recurrent-neural-networ
       - just tests
     - [X] issue #34 (process user photos) 
       - whole thing
-    - [ ] issue #33 (visualize soil moisture)
+    - [X] issue #33 (visualize soil moisture)
       - whole thing
   - [ ] indicate which candidate components are for later versions
   - [ ] final presentation 
