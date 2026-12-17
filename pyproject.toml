@@ -15,7 +15,19 @@ description = "A tool to acquire soil moisture from iNaturalist photos."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "numpy>=1.25"
+    "matplotlib",
+    "numpy>=1.25",
+    "scikit-learn",
+    "pytest",
+    "ruff",
+    "pandas",
+    "pillow",
+    "xarray",
+    "netCDF4",
+    "torch",
+    "cdsapi",
+    "awscli",
+    "pyinaturalist"
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
