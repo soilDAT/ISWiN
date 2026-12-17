@@ -5,7 +5,7 @@ channels:
 
 dependencies: 
 - matplotlib
-- numpy>=1.23
+- numpy>=1.25
 - pip 
 - scikit-learn
 - pytest
@@ -13,9 +13,10 @@ dependencies:
 - ruff
 - pandas
 - pillow
+- xarray
+- netCDF4
 - pip:
   - torch
   - cdsapi
   - awscli
   - pyinaturalist
-  - act-atmos
