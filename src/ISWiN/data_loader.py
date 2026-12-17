@@ -1,83 +1,90 @@
 import os
-import numpy as np
-from PIL import Image  #TO-DO: need to add to conda env (pillow)
-import zipfile # don't need to add to conda env bc requires no external installations
-import xarray as xr #TODO add this to conda env ALSO NEED netCDF4 (for some reason pip failed for this so i needed to use conda)
+
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
-from sklearn.preprocessing import StandardScaler
 import torch
-from torch.utils.data import TensorDataset, DataLoader
+import xarray as xr
+from PIL import Image
+from sklearn.preprocessing import StandardScaler
 
-
+from iswin.download_arm_data import load_arm
 from iswin.download_photos import get_photos
 from iswin.download_precip import get_precip
 from iswin.get_photo_id import get_photo_id
-from iswin.download_arm_data import load_arm
 
 PHOTO_SHAPE = [224, 224]
 
-"""NOTE: Below, I've listed the important components for this file:
-1) load the datasets into torch tensors with correct input shapes
-2) split the data into train, val, and test sets. 
-3) normalize the data
-"""
+def reshape_photo(photo_dir, shape=PHOTO_SHAPE):
+    """Reshape photos to designated shape.
 
-def photo_reshape(photo_dir, shape = PHOTO_SHAPE):
-    """
-    This function loads the iNaturalist photos and reshapes to 224x224x3.
+    Load iNaturalist photos, resize them to the specified shape, 
+    and rescale their pixel values to between 0 and 1.
 
     Parameters
     ----------
-    photo_dir (str):
-        directory name for where the iNaturalist photos were downloaded to. 
-
-    Output
-    -----------------------
-    images (list):
-        list of length num_photos with the reshaped images (saved as ndarray)
-
+    photo_dir: str
+        Directory containing the downloaded photos. 
+    shape: array_like
+        Defaults to PHOTO_SHAPE (224x224). 
+        Two-dimensional array specifying dimensions of photos.
+        
+    Returns
+    -------
+    images: array_like
+        list of length num_photos with the reshaped images (individual images saved as ndarray)
+    
+    Raises
+    ------
+    LookupError
+        Error raised when `photo_dir` does not contain images.
     """
     count = 0
     images = []
     for file in os.listdir(photo_dir):
         if file.endswith((".jpg", ".png", ".gif", ".jpeg")):
-            count+=1
+            count += 1
             img = Image.open(os.path.join(photo_dir, file)).convert("RGB")
             res = img.resize((shape[0], shape[1]))
             image = np.array(res)
             max_pixel = np.max(image)
-            image_rescaled = image/max_pixel
+            image_rescaled = image / max_pixel
             images.append(image_rescaled)
     if count == 0:
         raise LookupError('There are no images in the photo directory specified.')
     return images
 
-def sort_photos(id_list, images, Yr_list, shape):
-    """
-    This function sorts iNaturalist photos according to month.
+
+def sort_photos(id_list, images, Yr_list, shape= PHOTO_SHAPE):
+    """Sort iNaturalist photos according to month.
+
+    Construct a dictionary containing iNaturalist photos organized by months.
 
     Parameters
     ----------
-    id_list (datafram):
-        dataframe containing identification information for downloaded photos dataset. 
+    id_list: dataframe
+        Dataframe containing identification information for the downloaded photos. 
+    images: array_like
+        List containing (num_photos) iNaturalist photos obtained from the id_list.
+        output of the function `reshape_photo`
+    Yr_list: list
+        List of years of interest.
+    shape: array_like
+        Defaults to PHOTO_SHAPE (224x224). 
+        Two-dimensional array specifying dimensions of photos. 
 
-    images (list):
-        list containing n iNaturalist photos obtained from the id_list
-        
-    Output 
-    ----------------------
+    Returns 
+    -------
     photos (dict):
-        dictionary with photos for each month (keys denote month. ie 1 = Jan, ..., 12 = Dec; 
+        dictionary with photos for each month 
+        (keys denote month. ie 1 = Jan, ..., 12 = Dec; 
         for second year, Jan starts with 13 )
     """
     id_list['date'] = pd.to_datetime(id_list['date'])
     indices = []
-    sorted_photos = {}
     for yr in Yr_list:
         df_year = id_list[id_list['date'].dt.year == yr].sort_values(by ='date')
         for mth in range(1,13):
-            date_label = pd.to_datetime(f'{yr}-{mth}')
             df_mth = df_year[df_year['date'].dt.month == mth].sort_values(by ='date')
             indices.append(np.array(df_mth.index))
 
@@ -86,7 +93,6 @@ def sort_photos(id_list, images, Yr_list, shape):
     for k, index in enumerate(indices):
         if len(index) == 0:
             photos[f'{k+1}'] = np.zeros((3, shape[0], shape[1]))
-
         else:
             photo_subset = images[index]
             photos[f'{k+1}'] = photo_subset
@@ -94,51 +100,73 @@ def sort_photos(id_list, images, Yr_list, shape):
 
 
 def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, 
-              shape = PHOTO_SHAPE, data_dir = None, val_months = [7], test_months = [3], 
-              batch_size = 10):
-    """
-    This function loads the iNaturalist photos and the precipitation data 
-    for the region and dates selected. It reshapes the dataset using a spline to match the 
-    correct dimensions. 
+              shape = PHOTO_SHAPE, data_dir = None, test_months = None):
+    """Load the datasets and format for model training.
+
+    Load the iNaturalist photos, precipitation data, and soil moisture for
+    specified region (`latitude_range` and `longitude_range`) and 
+    specified years (`Yr_list`).
+    Reformats data for model training. 
     
     Parameters
     ----------
-    latitude_range (list or ndarray): 
-        list of two int or floats latitude bounds for observations.
+    latitude_range: array_like
+        List of two ints or floats specifying latitude bounds for observations.
+        South of equator denoted with negative values.
 
-    longitude_range (list or ndarray):
-        list of two int or floats longitute bounds for observations. 
+    longitude_range: array_like
+        List of two int or floats specifying longitute bounds for observations. 
+        West of prime meridian denoted with negative values
 
-    Yr_list (list or ndarray):
+    Yr_list: array_like
         list of years for included observations.
     
-    max_pages (int):
-        Maximum number of pages to retrieve. Default is 5.
+    max_pages: int
+        Maximum number of pages to retrieve from iNaturalist. 
+        Default is 5.
     
-    shape (list or ndarray):
-        Dimensions to resize the photos. Default is [224, 224].
+    shape: array_like
+        Dimensions to resize the photos. 
+        Default is [224, 224].
 
-    data_dir : string of the path to the directory the user wants to store their data at
-                if no data_dir is inputed then defaults to saving in the /data/photos folder
+    data_dir: str
+        Optional. Path to the directory the user wants to store their data at.
+        If no data_dir is inputed then defaults to saving in the /data/photos folder.
 
-    Output
-    ------------------
-    images (list):
-        List of resized and normalized photos stored as ndarrays.
+    test_months: array_like
+        Optional. Array specifying months to withold in test set.
+        If None, defaults to [3] (March).
 
-    photo_dir (str):
-        Directory where the downloaded photos are saved.
+    Returns
+    -------
+    kernel_data: dict
+        Dictionary containing datasets formatted for kernel regression, scalers, 
+        and monthly splits for train and test datasets.
+        Xdata - monthly averaged preciptation scaled via StandardScaler
+        Ydata - monthly averaged soil moisture scaled via Standard Scaler
 
-    time_ind (ndarray):
-        Indices of observations sorted by date.
+    cnn_data: dict
+        Dictionary containing datasets formatted for CNN model, scalers, 
+        and monthly splits for train and test datasets.
+        Xdata - scaled and reshaped iNaturalist photos with corresponding monthly keys
+        Ydata - monthly averaged soil moisture scaled via Standard Scaler
+
+    precip.png: fig
+        Figure of monthly precipitation saved to results/precip.png 
+    
+    soil.png: fig
+        Figure of averaged monthly soil water content saved to results/soil.png
     
     """
+    if test_months is None:
+        test_months = [3]
+    
     #------------- Obtain the iNaturalist Photos -----------------
     id_list = get_photo_id(latitude_range, longitude_range, Yr_list, max_pages = max_pages) # obtain the photo id list
     photo_dir = get_photos(id_list, data_dir=data_dir) #save the images to a time-stamped directory
 
     # #------------- Reshape the photos to specified dimensions -----------------
-    images = photo_reshape(photo_dir, shape)
+    images = reshape_photo(photo_dir, shape)
     num_photo = len(images)
 
     #------------- Load the time of photos -----------------------
@@ -150,26 +178,31 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5,
     ds = xr.open_dataset(precip_file)
     precip = ds['tp']
     precip_values = precip.values
-    n_t, n_lat, n_long = precip_values.shape
 
+    # Plot the precipitation data and save to results/
     fig, ax = plt.subplots(1, 6, figsize = (9, 2))
     months = ['Jan', 'Mar', 'May', 'Jul', 'Sep', 'Nov' ]
     for n in range(6):
         im = ax[n].imshow(precip_values[n*2, :, :], vmin = np.min(precip_values), vmax = np.max(precip_values))
         ax[n].set_title(f'{months[n]}')
     plt.tight_layout()
-
     fig.colorbar(im, ax=ax,shrink = 0.5, label="Precip. Monthly Ave")
+    try: 
+        os.mkdir('results/')
+    except FileExistsError:
+        print('results folder already exists.')
     plt.savefig('results/precip.png', dpi = 250, transparent = True)
     plt.show()
-    # # ------------- get the soil moisture data -----------------------
+
+    # ------------- get the soil moisture data -----------------------
     soil = load_arm()
     soil['month'] = pd.to_datetime(soil['month'])
-    soil_data = np.zeros((12*len(Yr_list)))
+    soil_data = np.zeros(12*len(Yr_list))
 
     for k, yr in enumerate(Yr_list):
         soil_year = soil[soil['month'].dt.year == yr].sort_values(by = 'month')
         soil_data[k*12:(k+1)*12] = soil_year['soil_moisture']
+    #plot the soil data and save to results/
     plt.figure(figsize = (7, 2))
     plt.plot(soil_data, 'o-', color = 'cadetblue', linewidth = 3)
     plt.ylabel('Soil Moisture')
@@ -179,6 +212,7 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5,
     plt.show()
     # ------------- package data for kernel regression ---------------------------
     # kernel ridge requires data in the form (n_samples, n_features) and output of the form (n_samples)
+    
     # process the input
     kernel_data = {}
     X_data = precip_values.reshape(12*len(Yr_list), -1)  # n_samples: number of months, n_features: number of coordinate points (flattened)
@@ -211,7 +245,7 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5,
     ## for a CNN we commonly use datasets with dimensions (batch_size, channels, height, width)
     Xdata = np.zeros((num_photo, 3, shape[0], shape[1]))
     Xkey = np.zeros(num_photo)
-    Ydata = np.zeros((num_photo))
+    Ydata = np.zeros(num_photo)
 
     count = 0
     for mt in all_months:
@@ -250,8 +284,6 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5,
     return kernel_data, cnn_data
 
     
-    return photos, precip_values, soil_data, photo_dir
-
 
 # if __name__ == "__main__":
 #     lat_range = [29.02,29.07]
