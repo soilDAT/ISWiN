@@ -100,7 +100,7 @@ def sort_photos(id_list, images, Yr_list, shape= PHOTO_SHAPE):
 
 
 def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, 
-              shape = PHOTO_SHAPE, data_dir = None, test_months = None):
+              shape = PHOTO_SHAPE, data_photo = False, data_dir = None, test_months = None):
     """Load the datasets and format for model training.
 
     Load the iNaturalist photos, precipitation data, and soil moisture for
@@ -113,26 +113,23 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5,
     latitude_range: array_like
         List of two ints or floats specifying latitude bounds for observations.
         South of equator denoted with negative values.
-
     longitude_range: array_like
         List of two int or floats specifying longitute bounds for observations. 
         West of prime meridian denoted with negative values
-
     Yr_list: array_like
         list of years for included observations.
-    
     max_pages: int
         Maximum number of pages to retrieve from iNaturalist. 
-        Default is 5.
-    
+        Default is 5.  
     shape: array_like
         Dimensions to resize the photos. 
         Default is [224, 224].
-
+    data_photo: bool
+        Generate and save photos of precipitation and soil moisture if True.
+        Defaults to False.
     data_dir: str
         Optional. Path to the directory the user wants to store their data at.
         If no data_dir is inputed then defaults to saving in the /data/photos folder.
-
     test_months: array_like
         Optional. Array specifying months to withold in test set.
         If None, defaults to [3] (March).
@@ -180,19 +177,20 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5,
     precip_values = precip.values
 
     # Plot the precipitation data and save to results/
-    fig, ax = plt.subplots(1, 6, figsize = (9, 2))
-    months = ['Jan', 'Mar', 'May', 'Jul', 'Sep', 'Nov' ]
-    for n in range(6):
-        im = ax[n].imshow(precip_values[n*2, :, :], vmin = np.min(precip_values), vmax = np.max(precip_values))
-        ax[n].set_title(f'{months[n]}')
-    plt.tight_layout()
-    fig.colorbar(im, ax=ax,shrink = 0.5, label="Precip. Monthly Ave")
-    try: 
-        os.mkdir('results/')
-    except FileExistsError:
-        print('results folder already exists.')
-    plt.savefig('results/precip.png', dpi = 250, transparent = True)
-    plt.show()
+    if data_photo is True:
+        fig, ax = plt.subplots(1, 6, figsize = (9, 2))
+        months = ['Jan', 'Mar', 'May', 'Jul', 'Sep', 'Nov' ]
+        for n in range(6):
+            im = ax[n].imshow(precip_values[n*2, :, :], vmin = np.min(precip_values), vmax = np.max(precip_values))
+            ax[n].set_title(f'{months[n]}')
+        plt.tight_layout()
+        fig.colorbar(im, ax=ax,shrink = 0.5, label="Precip. Monthly Ave")
+        try: 
+            os.mkdir('results/')
+        except FileExistsError:
+            print('results folder already exists.')
+        plt.savefig('results/precip.png', dpi = 250, transparent = True)
+        plt.show()
 
     # ------------- get the soil moisture data -----------------------
     soil = load_arm()
@@ -202,14 +200,15 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5,
     for k, yr in enumerate(Yr_list):
         soil_year = soil[soil['month'].dt.year == yr].sort_values(by = 'month')
         soil_data[k*12:(k+1)*12] = soil_year['soil_moisture']
-    #plot the soil data and save to results/
-    plt.figure(figsize = (7, 2))
-    plt.plot(soil_data, 'o-', color = 'cadetblue', linewidth = 3)
-    plt.ylabel('Soil Moisture')
-    plt.xticks(np.arange(12), ['Jan', 'Feb', 'Mar','Apr', 'May','Jun', 'Jul','Aug', 'Sep','Oct', 'Nov', 'Dec' ])
-    plt.tight_layout()
-    plt.savefig('results/soil.png', transparent = True, dpi = 250)
-    plt.show()
+    # plot the soil data and save to results/
+    if data_photo is True:
+        plt.figure(figsize = (7, 2))
+        plt.plot(soil_data, 'o-', color = 'cadetblue', linewidth = 3)
+        plt.ylabel('Soil Moisture')
+        plt.xticks(np.arange(12 * len(Yr_list)), ['Jan', 'Feb', 'Mar', 'Apr', 'May','Jun', 'Jul','Aug', 'Sep','Oct', 'Nov', 'Dec' ] * len(Yr_list))
+        plt.tight_layout()
+        plt.savefig('results/soil.png', transparent = True, dpi = 250)
+        plt.show()
     # ------------- package data for kernel regression ---------------------------
     # kernel ridge requires data in the form (n_samples, n_features) and output of the form (n_samples)
     
@@ -282,18 +281,3 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5,
     cnn_data['gt'] = soil_data 
     
     return kernel_data, cnn_data
-
-    
-
-# if __name__ == "__main__":
-#     lat_range = [29.02,29.07]
-#     long_range = [-100,-95]
-#     Yr = [2024]
-#     data_load(latitude_range=lat_range, longitude_range=long_range, Yr_list=Yr, max_pages=1)
-
-
-## just run python src/iswin/data_loader.py from home dir in terminal to test the above
-# lat_range = [36,37]
-# long_range = [-98,-97]
-# Yr = [2024]
-# data_load(latitude_range=lat_range, longitude_range = long_range,Yr_list=Yr, max_pages = 1)
