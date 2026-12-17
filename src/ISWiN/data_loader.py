@@ -43,7 +43,7 @@ def photo_reshape(photo_dir, shape = PHOTO_SHAPE):
     for file in os.listdir(photo_dir):
         if file.endswith((".jpg", ".png", ".gif", ".jpeg")):
             count+=1
-            img = Image.open(os.path.join(photo_dir, file))
+            img = Image.open(os.path.join(photo_dir, file)).convert("RGB")
             res = img.resize((shape[0], shape[1]))
             image = np.array(res)
             max_pixel = np.max(image)
@@ -151,8 +151,18 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5,
     precip = ds['tp']
     precip_values = precip.values
     n_t, n_lat, n_long = precip_values.shape
-    
-    # ------------- get the soil moisture data -----------------------
+
+    fig, ax = plt.subplots(1, 6, figsize = (9, 2))
+    months = ['Jan', 'Mar', 'May', 'Jul', 'Sep', 'Nov' ]
+    for n in range(6):
+        im = ax[n].imshow(precip_values[n*2, :, :], vmin = np.min(precip_values), vmax = np.max(precip_values))
+        ax[n].set_title(f'{months[n]}')
+    plt.tight_layout()
+
+    fig.colorbar(im, ax=ax,shrink = 0.5, label="Precip. Monthly Ave")
+    plt.savefig('results/precip.png', dpi = 250, transparent = True)
+    plt.show()
+    # # ------------- get the soil moisture data -----------------------
     soil = load_arm()
     soil['month'] = pd.to_datetime(soil['month'])
     soil_data = np.zeros((12*len(Yr_list)))
@@ -160,9 +170,15 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5,
     for k, yr in enumerate(Yr_list):
         soil_year = soil[soil['month'].dt.year == yr].sort_values(by = 'month')
         soil_data[k*12:(k+1)*12] = soil_year['soil_moisture']
-
+    plt.figure(figsize = (7, 2))
+    plt.plot(soil_data, 'o-', color = 'cadetblue', linewidth = 3)
+    plt.ylabel('Soil Moisture')
+    plt.xticks(np.arange(12), ['Jan', 'Feb', 'Mar','Apr', 'May','Jun', 'Jul','Aug', 'Sep','Oct', 'Nov', 'Dec' ])
+    plt.tight_layout()
+    plt.savefig('results/soil.png', transparent = True, dpi = 250)
+    plt.show()
     # ------------- package data for kernel regression ---------------------------
-    ## kernel ridge requires data in the form (n_samples, n_features) and output of the form (n_samples)
+    # kernel ridge requires data in the form (n_samples, n_features) and output of the form (n_samples)
     # process the input
     kernel_data = {}
     X_data = precip_values.reshape(12*len(Yr_list), -1)  # n_samples: number of months, n_features: number of coordinate points (flattened)
@@ -234,7 +250,7 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5,
     return kernel_data, cnn_data
 
     
-    # return photos, precip_values, soil_data, photo_dir
+    return photos, precip_values, soil_data, photo_dir
 
 
 # if __name__ == "__main__":
@@ -244,8 +260,8 @@ def data_load(latitude_range, longitude_range, Yr_list, max_pages=5,
 #     data_load(latitude_range=lat_range, longitude_range=long_range, Yr_list=Yr, max_pages=1)
 
 
-# ## just run python src/iswin/data_loader.py from home dir in terminal to test the above
-lat_range = [36,37]
-long_range = [-98,-97]
-Yr = [2024]
+## just run python src/iswin/data_loader.py from home dir in terminal to test the above
+# lat_range = [36,37]
+# long_range = [-98,-97]
+# Yr = [2024]
 # data_load(latitude_range=lat_range, longitude_range = long_range,Yr_list=Yr, max_pages = 1)
