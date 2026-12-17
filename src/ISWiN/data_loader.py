@@ -99,7 +99,7 @@ def sort_photos(id_list, images, Yr_list, shape= PHOTO_SHAPE):
     return photos
 
 
-def data_load(latitude_range, longitude_range, Yr_list, max_pages=5, 
+def load_data(latitude_range, longitude_range, Yr_list, max_pages=5, 
               shape = PHOTO_SHAPE, data_photo = False, data_dir = None, test_months = None):
     """Load the datasets and format for model training.
 

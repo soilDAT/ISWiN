@@ -5,7 +5,7 @@ import numpy as np
 from sklearn.kernel_ridge import KernelRidge
 from sklearn.model_selection import GridSearchCV
 
-from iswin.data_loader import data_load
+from iswin.data_loader import load_data
 
 
 def kernel_regression(kernel_data, latitude_range, longitude_range, Yr_list):
@@ -14,31 +14,24 @@ def kernel_regression(kernel_data, latitude_range, longitude_range, Yr_list):
     
     Parameters
     ----------
-    kernel_data (dict): 
-        dictionary output from the data_load function containing the scaled train and test datasets. 
-
-    latitude_range (list or ndarray): 
+    kernel_data: dict
+        dictionary output from the load_data function containing the scaled train and test datasets. 
+    latitude_range: array_like
             list of two int or floats latitude bounds for observations.
-    
-    longitude_range (list or ndarray):
+    longitude_range: array_like
         list of two int or floats longitute bounds for observations. 
-
-    Yr_list (list or ndarray):
+    Yr_list: array_like
         list of years for included observations.
     
-    Output
-    ------------------
-    train_pred_scaled (ndarray):
-        predicted training soil moisture levels 
-    
-    test_pred_scaled (ndarray):
+    Returns
+    -------
+    train_pred_scaled: array_like
+        predicted training soil moisture levels  
+    test_pred_scaled: array_like
         predicted testing soil moisture levels
-    
-    save_dir (str):
+    save_dir: str
         path to saved figure
     """
-
-
     # --------------------- Use the training data to train the KRR ---------------------
     param_grid = {
         "alpha": [1e-9, 1e-8, 1e-7, 1e-6, 1e-5, 1e-4, 1e-3],
@@ -100,5 +93,6 @@ if __name__ == "__main__":
     lat_range = [36,37]
     long_range = [-98,-97]
     Yr = [2023, 2024]
-    kernel_data, cnn_data = data_load(latitude_range=lat_range, longitude_range=long_range, Yr_list=Yr, data_photo = False, max_pages = 1, test_months=[3, 7, 21])
+    kernel_data, cnn_data = load_data(latitude_range=lat_range, longitude_range=long_range, Yr_list=Yr, 
+                                      data_photo = False, max_pages = 1, test_months=[3, 7, 21])
     kernel_regression(kernel_data = kernel_data, latitude_range=lat_range, longitude_range=long_range, Yr_list = Yr)
