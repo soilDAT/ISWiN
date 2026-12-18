@@ -2,10 +2,10 @@ import os
 
 import matplotlib.pyplot as plt
 import numpy as np
-from ISWiN.data_loader import load_data
 from sklearn.kernel_ridge import KernelRidge
 from sklearn.model_selection import GridSearchCV
 
+from ISWiN.data_loader import load_data
 
 def kernel_regression(kernel_data, latitude_range, longitude_range, Yr_list):
     """

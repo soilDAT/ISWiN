@@ -4,10 +4,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 import torch.nn.functional as F
-from ISWiN.data_loader import load_data
 from torch import nn, optim
 from torch.utils.data import DataLoader, TensorDataset
 
+from ISWiN.data_loader import load_data
 
 class CNN_iNatrualist(nn.Module):
     def __init__(self, in_channels, num_classes):
