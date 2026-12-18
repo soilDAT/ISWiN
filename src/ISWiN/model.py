@@ -6,7 +6,6 @@ import torch
 import torch.nn.functional as F
 from torch import nn, optim
 from torch.utils.data import DataLoader, TensorDataset
-
 from iswin.data_loader import load_data
 
 
