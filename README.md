@@ -33,12 +33,12 @@ This repository includes an `environment.yaml` file, which specifies all require
 
 ```bash
 conda env create -f environment.yaml
-conda activate iswin
+conda activate env-iswin
 ```
 
 This environment can also be removed with the following command:
 ```bash
-conda remove iswin --all
+conda remove env-iswin --all
 ```
 
 After the virtual environment is activated, from the top level of the resposity, run 
@@ -51,9 +51,9 @@ to install the package. The flag `--no-deps` installs the package without instal
 The following code blocks walk through a simple example of predicting the soil moisture levels for 
 
 - **Region**: Southern Great Plains (SGP)
-    - latitude: [30.5, 31], 
-    - longitude: [-100, -99.5] 
-- **Date Range**: 2018
+    - latitude: [36, 37], 
+    - longitude: [-98, -97] 
+- **Date Range**: 2023, 2024
 
 (*Note: latitudes south of the equator and longitudes west of the prime meridian are denoted with negative values*)
 
@@ -69,9 +69,9 @@ The `load_data` function is used to download and load all datasets (iNaturalist 
 ```python
 from ISWiN.data_loader import load_data
 
-lat_range = [30.5, 31]      #latitude range
-long_range = [-100, -99.5]  #longitude range
-Yr_list = [2018]            #list of years
+lat_range = [36, 37]        #latitude range
+long_range = [-98, -97]     #longitude range
+Yr_list = [2023, 2024]      #list of years
 max_pages = 100             #max number of pages to download (50 images per page)
 PHOTO_SHAPE = [224, 224]    #standardized shape for photos
 test_months = [3, 7]        #witheld test months
