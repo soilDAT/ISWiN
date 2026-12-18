@@ -120,6 +120,8 @@ Future intended functionality that is not currently included:
 - using pre-trained model to predict/visualize soil moisture at other sites
 - incorporating user-provided photo directories
 
+The full list of candidate components is labelled in GitHub Issues, with an additional label indicating what components have been finished. The rest are left for future work.
+
 ## Contributors
 This repository contains the final project for the Unversity of Washington course *Software Development For Data Scientists (CSE583)*. The contributors are listed below:
 
@@ -221,12 +223,12 @@ https://www.geeksforgeeks.org/deep-learning/implementing-recurrent-neural-networ
   - [ ] when we are "finished", we need to try and load/run the package in a new blank environment
 - [ ] DESIGN
   - [ ] need to finish/check `consitution.md`
-  - [ ] finish candidate components in issues
+  - [X] finish candidate components in issues
     - [X] issue #31 (export soil moisture) 
       - whole thing
-    - [ ] issue #30 (save/load model)
+    - [X] issue #30 (save/load model)
       - whole thing
-    - [ ] issue #29 (predict soil moisture)
+    - [X] issue #29 (predict soil moisture)
       - just tests 
     - [X] issue #28 (data loader)
       - whole thing
@@ -236,9 +238,9 @@ https://www.geeksforgeeks.org/deep-learning/implementing-recurrent-neural-networ
       - whole thing
     - [X] issue #12 (download precip data)
       - whole thing
-    - [ ] issue #32 (evaluate ML model)
+    - [X] issue #32 (evaluate ML model)
       - just tests
-    - [ ] issue #15 (train ML model)
+    - [X] issue #15 (train ML model)
       - just test
     - [X] issue #11 (download soil moisture training data)
       - just tests
@@ -246,5 +248,5 @@ https://www.geeksforgeeks.org/deep-learning/implementing-recurrent-neural-networ
       - whole thing
     - [X] issue #33 (visualize soil moisture)
       - whole thing
-  - [ ] indicate which candidate components are for later versions
-  - [ ] final presentation 
+  - [X] indicate which candidate components are for later versions
+  - [X] final presentation 
