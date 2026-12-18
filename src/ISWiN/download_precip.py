@@ -52,6 +52,10 @@ def get_precip(years=YEARS_DEFAULT, area=AREA_DEFAULT, data_dir=None):
     # set the directory, or set it to ./data/precip if no directory given
     if data_dir:
         precip_dir = data_dir + "precip/"
+        try: 
+            os.mkdir(precip_dir)
+        except FileExistsError:
+            print('folder already exists.')
     else:
         if os.path.exists("./data/precip"):
             precip_dir = "./data/precip/"
