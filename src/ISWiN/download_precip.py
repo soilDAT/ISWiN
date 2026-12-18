@@ -1,14 +1,7 @@
 import os
 
 import cdsapi
-
-# INSERT SOME CODE TO GRAB YEAR, MONTH, AND AREA FROM USER INPUT
-
-# TODO: needs to be turned into a function, with year inputs and latitude/longitude inputs.
-# TODO: figure out how to store api key. I made an account for ISWiN, that can be a temporary solution...
-
-#note: api key needed, in $HOME/.cdsapi file...
-# perhaps we set up an environment variable with the api key in it?
+import numpy as np
 
 YEARS_DEFAULT = [2016, 2017]
 AREA_DEFAULT = [50, -125, 40, -115] # seattle area
@@ -29,8 +22,9 @@ def get_precip(years=YEARS_DEFAULT, area=AREA_DEFAULT, data_dir=None):
     -------
     dir_str : string containing the folder path
     """
-    # TODO value error if years is not continuous 
-    # [2017, 2016, 2015] ok but [2015, 2017] not ok
+
+    if any(np.diff(sorted(years)) != 1):
+        raise ValueError("The list of years to be consecutive. (e.g. [2017, 2015, 2016] ok, but [2017, 2015] not)")
     
     dataset = "reanalysis-era5-land-monthly-means"
     request = {
@@ -67,9 +61,6 @@ def get_precip(years=YEARS_DEFAULT, area=AREA_DEFAULT, data_dir=None):
                 os.mkdir("./data")
                 os.mkdir("./data/precip")
                 precip_dir = "./data/precip/"
-
-
-    # REQUIRE YEARS TO BE CONITNUOUS RANGE! (put at top)
 
     precip_filename = "precip_" + str(min(years)) + "-" + str(max(years)) + "_(" + " ".join(map(str, area)).replace(" ","_" ) + ").nc" 
 
