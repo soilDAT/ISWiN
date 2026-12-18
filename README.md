@@ -185,11 +185,6 @@ Our group collectively decided not to use generative AI for any structural part 
 ## Citations
 Silber, Israel, et al. "Synthesis of ARM User Facility Surface Rainfall Datasets to Construct a Best Estimate Value Added Product (PrecipBE)." Atmospheric Measurement Techniques 19.2 (2026): 485-506.
 
-Lila followed this tutorial (should we include in citations?)
-https://www.geeksforgeeks.org/deep-learning/implementing-recurrent-neural-networks-in-pytorch/
-
-
-
 
 
 ## TO-DO List
