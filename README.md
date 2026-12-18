@@ -50,7 +50,7 @@ to install the package. The flag `--no-deps` installs the package without instal
 ## Example Usage
 The following code blocks walk through a simple example of predicting the soil moisture levels for 
 
-- **Region**: Southern Great Plains 
+- **Region**: Southern Great Plains (SGP)
     - latitude: [30.5, 31], 
     - longitude: [-100, -99.5] 
 - **Date Range**: 2018
@@ -108,6 +108,17 @@ id_list = get_photo_id(latitude_range = lat_range,
 photo_dir = get_photos(id_list) 
 
 ```
+## Current and Future Scope
+This package currently covers the following functionality:
+- subsetting, downloading, and formatting all relevant data
+- training and testing precipitation regression model at SGP site
+- training and testing photo CNN model at SGP site
+Future intended functionality that is not currently included:
+- combining precipitation and photo data into one model
+- expanding spatial coverage of training data with USCRN soil moisture observations
+- using pre-trained model to predict/visualize soil moisture at other sites
+- incorporating user-provided photo directories
+
 ## Contributors
 This repository contains the final project for the Unversity of Washington course *Software Development For Data Scientists (CSE583)*. The contributors are listed below:
 
