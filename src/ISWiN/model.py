@@ -9,7 +9,6 @@ from torch import nn, optim
 from torch.utils.data import DataLoader, TensorDataset
 
 
-
 class CNN_iNatrualist(nn.Module):
     def __init__(self, in_channels, num_classes):
 

@@ -5,15 +5,12 @@ import numpy as np
 import pandas as pd
 import torch
 import xarray as xr
-
 from iswin.download_arm_data import load_arm
 from iswin.download_photos import get_photos
 from iswin.download_precip import get_precip
 from iswin.get_photo_id import get_photo_id
-
 from PIL import Image
 from sklearn.preprocessing import StandardScaler
-
 
 PHOTO_SHAPE = [224, 224]
 
