@@ -205,59 +205,45 @@ https://www.geeksforgeeks.org/deep-learning/implementing-recurrent-neural-networ
 
 **TODO - things we need to do for the rest of the project:**
 
-- [ ] `__init__.py` 
-  - [ ] i don't really know what we are supposed to do here...
-- [ ] `data_loader.py`
+- [X] `__init__.py` 
+- [X] `data_loader.py`
   - [X] change from ISWiN... import * to from ISWiN... import function (for style reasons)
-  - [ ] remove the todo comment at the top (?)
+  - [X] remove the todo comment at the top (?)
   - [X] finish `data_load` docstring
   - [X] put the last four lines into a `if __main__` statment
-  - [ ] check what we need outputed for `model.py`
-    - [ ] add a `build_dataset` function that formats the data (photos, precip, labels from ARM, etc.) into an east form for `model.py`
-    ```
-    # ASSUMING FINAL DATA FORMAT 
-    train_df = pd.DataFrame({
-    "month" : YYYY-MM
-    "photo_paths" : list (photos taken in YYYY-MM within +- 1 deg lat lon of E13 ARM data site)
-    "n_photos" : int (number of photos)
-    "precip" : float (avg precip in YYYY-MM)
-    "soil_moisture" : float in [0, 1] (soil moisture as a percentage avd in YYYY-MM)
-    })
-    ```
+  - [X] put data into format for `model.py`
 - [ ] `download_photos.py` 
   - [X] save data into a `./data/` directory instead of to the user's home directory (if possible)
   - [ ] add a cleanup function to delete photos after they are used
   - [X] remove (?) `f1.closed` (this is a ruff linter issue but not entirely sure how we go about fixing it) <- made it into a raise error statement (should make a test for it now though)
 - [ ] `download_precip.py` 
-  - [ ] add docstring
-  - [ ] add inputs to the `get_precip` function
+  - [X] add docstring
+  - [X] add inputs to the `get_precip` function
   - [ ] fix API key 
   - [X] add a `data_dir` input (this is if we add a way to not save the photos in the user home directory)
-- [ ] `get_photo_id.py`
-  - [ ] change from ISWiN... import * to from ISWiN... import function (for style reasons)
-  - [ ] remove TODO add input tests to the `get_photo_id` function
+- [X] `get_photo_id.py`
+  - [X] change from ISWiN... import * to from ISWiN... import function (for style reasons)
+  - [X] remove TODO add input tests to the `get_photo_id` function
   - [X] delete `client = iNatClient()` (this is a ruff linter issue)
-  - [ ] save lat and lon in addition to `place_guess` (i think we need to do this for ARM)
 - [ ] `model.py`
-  - [ ] write rnn for precip 
-    - [ ] add docstring
-  - [ ] write write cnn for photos
-    - [ ] add docstring
+  - [X] write rnn for precip 
+    - [X] add docstring
+  - [X] write write cnn for photos
+    - [X] add docstring
   - [ ] combine precip and photos
 - [ ] NEW components (in importance order)
-  - [ ] `download_arm.py`
+  - [X] `download_arm_data.py`
   - [ ] `eval_model.py`
 - [ ] TEST
   - [X] send downloaded photos for test to a `tmp_path` directory with pytest instead of the users home dir
-  - [ ] add `test_get_photo_id_checks.py` into `test_get_photo_id.py` (one test file per code file) (DO NOT DO THIS UNTIL THEY GRADE HW3)
+  - [X] add `test_get_photo_id_checks.py` into `test_get_photo_id.py` (one test file per code file) (DO NOT DO THIS UNTIL THEY GRADE HW3)
   - [ ] `test_data_loader.py`
-    - [ ] change from ISWiN... import * to from ISWiN... import function (for style reasons)
-  - [ ] need to add tests to `test_download_precip.py`
-  - [ ] need to add tests to `test_model.py`
-  - [ ] test files for new component files
+    - [X] change from ISWiN... import * to from ISWiN... import function (for style reasons)
+  - [X] need to add tests to `test_download_precip.py`
+  - [ ] test files for `model.py`, `regression.py`, `download_arm_data.py`
 - [ ] administrative (?) files
   - [ ] `pyproject.toml`
-      - [X] update dependencies (should be same as pkgs in `environment.yaml`
+      - [X] update dependencies (should be same as pkgs in `environment.yaml`)
   - [ ] `environment.yaml`
     - [X] add `pillow` (used in `data_loader`)
   - [ ] `testsuite.yaml`
