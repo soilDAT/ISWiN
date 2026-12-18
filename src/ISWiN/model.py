@@ -9,6 +9,7 @@ from torch.utils.data import DataLoader, TensorDataset
 
 from ISWiN.data_loader import load_data
 
+
 class CNN_iNatrualist(nn.Module):
     def __init__(self, in_channels, num_classes):
 

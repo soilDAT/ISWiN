@@ -7,6 +7,7 @@ from sklearn.model_selection import GridSearchCV
 
 from ISWiN.data_loader import load_data
 
+
 def kernel_regression(kernel_data, latitude_range, longitude_range, Yr_list):
     """
     This function performs a kernel ridge regression and predicts the soil moisture content for the traina and test dataset.
