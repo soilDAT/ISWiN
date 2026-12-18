@@ -96,7 +96,6 @@ def sort_photos(id_list, images, Yr_list, shape= PHOTO_SHAPE):
     for k, index in enumerate(indices):
         if len(index) == 0:
             photos[f'{k+1}'] = np.zeros((3, shape[0], shape[1]))
-            warnings.warn('The dataset contains no photos for this month', UserWarning)
         else:
             photo_subset = images[index]
             photos[f'{k+1}'] = photo_subset

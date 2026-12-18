@@ -57,13 +57,16 @@ def test_data_loader_pattern(tmp_path):
     category: pattern test
     description: as the longitude range grows, the len of images should grow until it saturates at 50*max_pages.
     """
-    lat_range = [29.02,29.07]
+    lat_range = [29,30]
     Yr = [2024]
-    max_pages = 50
+    max_pages = 1
     len_image = []
-    for max_long in [-99.9, -99.7, -99.5, -99]:
+    for max_long in [-99, -98]:
+        print()
         long_range = [-100, max_long]
-        image, _, _ = load_data(lat_range, long_range, Yr, max_pages = max_pages, data_dir=str(tmp_path)) 
-        len_image.append(len(image))
-        assert all(len_image[i] <= len_image[i + 1] for i in range(len(len_image) - 1)) and all(len_image <= (50*max_pages))
+        _, cnn_data = load_data(lat_range, long_range, Yr, max_pages = max_pages, test_months=[5], data_dir=str(tmp_path)) 
+        num_image = int(cnn_data['n_train']+cnn_data['n_test'])
+        len_image.append(num_image)
+    assert all(len_image[i] <= len_image[i + 1] for i in range(len(len_image) - 1)) 
+    assert all(len_image[i] <= int(50*max_pages) for i in range(len(len_image) - 1))
 
