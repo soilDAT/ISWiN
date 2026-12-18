@@ -15,7 +15,7 @@ AREA_DEFAULT = [50, -125, 40, -115] # seattle area
 
 def get_precip(years=YEARS_DEFAULT, area=AREA_DEFAULT, data_dir=None):   
     """ 
-    DESCRIPTION.
+    Download monthly averaged ERA5-Land total precipitation data for the specified years and geographic area.
 
     Parameters
     ----------
