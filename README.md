@@ -113,6 +113,7 @@ This package currently covers the following functionality:
 - subsetting, downloading, and formatting all relevant data
 - training and testing precipitation regression model at SGP site
 - training and testing photo CNN model at SGP site
+
 Future intended functionality that is not currently included:
 - combining precipitation and photo data into one model
 - expanding spatial coverage of training data with USCRN soil moisture observations
