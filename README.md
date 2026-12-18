@@ -45,7 +45,7 @@ After the virtual environment is activated, from the top level of the resposity,
 ```bash
 pip install --no-deps -e
 ```
-to install the package. The flag `--no-deps` installs the package without install its dependencies and `-e` installs the package as an editable install. 
+to install the package. The flag `--no-deps` installs the package without installing its dependencies and `-e` installs the package as an editable install. 
 
 ## Example Usage
 The following code blocks walk through a simple example of predicting the soil moisture levels for 

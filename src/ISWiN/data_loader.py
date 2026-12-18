@@ -42,6 +42,8 @@ def reshape_photo(photo_dir, shape=PHOTO_SHAPE):
     """
     count = 0
     images = []
+    if shape[0]<=0 or shape[1]<=0:
+        raise ValueError('The dimensions of the photograph must be positive.')
     for file in os.listdir(photo_dir):
         if file.endswith((".jpg", ".png", ".gif", ".jpeg")):
             count += 1
