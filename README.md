@@ -200,7 +200,7 @@ https://www.geeksforgeeks.org/deep-learning/implementing-recurrent-neural-networ
   - [ ] test files for new component files
 - [ ] administrative (?) files
   - [ ] `pyproject.toml`
-      - [ ] update dependencies (should be same as pkgs in `environment.yaml`
+      - [X] update dependencies (should be same as pkgs in `environment.yaml`
   - [ ] `environment.yaml`
     - [X] add `pillow` (used in `data_loader`)
   - [ ] `testsuite.yaml`
