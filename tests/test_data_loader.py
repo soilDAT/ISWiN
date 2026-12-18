@@ -22,14 +22,15 @@ def test_data_loader_edge_case(tmp_path):
     reviewer: lilaperkins
     category: edge case
     
-    description: this edge case actually specifically tests the sort_photos() function, which is called through load_data.
-        When there are no photos for a specific month, the function sort_photos should warn the user.
+    description: this edge case tests the reshape_photo function. 
+    If the shape dimensions are negative, it should raise an error.
     """
     lat_range = [29,29.5]
     long_range = [-100,-99]
     Yr = [2024]
-    with pytest.raises(Warning, match = 'The dataset contains no photos for this month'): # error message happens in sort_photos
-        load_data(lat_range,long_range,Yr, data_dir=str(tmp_path))
+    shape = [-224, 224]
+    with pytest.raises(ValueError, match = 'The dimensions of the photograph must be positive.'): # error message happens in reshape_photo
+        load_data(lat_range,long_range,Yr, shape = shape, data_dir=str(tmp_path))
 
 
 def test_data_loader_one_shot(tmp_path):
