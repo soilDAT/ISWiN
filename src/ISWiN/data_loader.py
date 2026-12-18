@@ -1,4 +1,5 @@
 import os
+import warnings
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -93,6 +94,7 @@ def sort_photos(id_list, images, Yr_list, shape= PHOTO_SHAPE):
     for k, index in enumerate(indices):
         if len(index) == 0:
             photos[f'{k+1}'] = np.zeros((3, shape[0], shape[1]))
+            warnings.warn('The dataset contains no photos for this month', UserWarning)
         else:
             photo_subset = images[index]
             photos[f'{k+1}'] = photo_subset
@@ -132,7 +134,7 @@ def load_data(latitude_range, longitude_range, Yr_list, max_pages=5,
         If no data_dir is inputed then defaults to saving in the /data/photos folder.
     test_months: array_like
         Optional. Array specifying months to withold in test set.
-        If None, defaults to [3] (March).
+        If None, defaults to [7] (March).
 
     Returns
     -------
@@ -156,7 +158,7 @@ def load_data(latitude_range, longitude_range, Yr_list, max_pages=5,
     
     """
     if test_months is None:
-        test_months = [3]
+        test_months = [7]
     
     #------------- Obtain the iNaturalist Photos -----------------
     id_list = get_photo_id(latitude_range, longitude_range, Yr_list, max_pages = max_pages) # obtain the photo id list
@@ -215,16 +217,18 @@ def load_data(latitude_range, longitude_range, Yr_list, max_pages=5,
     # process the input
     kernel_data = {}
     X_data = precip_values.reshape(12*len(Yr_list), -1)  # n_samples: number of months, n_features: number of coordinate points (flattened)
-    all_months = np.arange(1, 12*len(Yr_list)+1) #list out the months (not by index)
-    train_months = np.delete(all_months, test_months) - 1 #remove the test months and subtract by 1 to go back to indices
+    all_months = np.arange(12*len(Yr_list)) #list out the months (not by index)
+    test_aligned = np.array(test_months)-1
+    train_months = np.delete(all_months, test_aligned)  #remove the test months 
     kernel_data['X_data'] = X_data
     kernel_data['all_months'] = all_months
     kernel_data['train_months'] = train_months 
-    kernel_data['test_months'] = test_months
+    kernel_data['test_months'] = np.array(test_months)-1
 
     sc_X = StandardScaler()
     X_train = X_data[train_months, :]
     kernel_data['X_train'] = sc_X.fit_transform(X_train)
+
     X_test = X_data[test_months, :]
     kernel_data['X_test'] = sc_X.transform(X_test)
 
@@ -248,26 +252,26 @@ def load_data(latitude_range, longitude_range, Yr_list, max_pages=5,
 
     count = 0
     for mt in all_months:
-        images = photos[f'{mt}']
-        if np.linalg.norm(images[0]) <=1e-6:
-            print(f'No images for Month {mt}')
+        images = photos[f'{mt+1}']
+        if np.linalg.norm(images) <=1e-6:
+            print(f'No images for Month {mt+1}')
         else:
             num_i = len(images)
             for z in range(num_i):
                 Xdata[count] = images[z].reshape(3, 224, 224)
                 Xkey[count] = mt
-                Ydata[count] = soil_data[mt-1]
+                Ydata[count] = soil_data[mt]
                 count+=1
 
     ## split the data into train and test (later expand to validation)
     cnn_data = {}
     sc = StandardScaler()
-    train_ind = np.where(np.isin(Xkey, train_months+1))[0]
+    train_ind = np.where(np.isin(Xkey, train_months))[0]
+
     cnn_data['X_train'] = torch.tensor(Xdata[train_ind, :, :,:], dtype=torch.float32)
     cnn_data['Y_train'] = torch.tensor(sc.fit_transform(Ydata[train_ind].reshape(-1,1)),  dtype=torch.float32)
     cnn_data['keys_train'] = Xkey[train_ind]
-
-    test_ind = np.where(np.isin(Xkey, test_months))[0]
+    test_ind = np.where(np.isin(Xkey, test_aligned))[0]
     cnn_data['X_test'] = torch.tensor(Xdata[test_ind, :, :, :],  dtype=torch.float32)
     cnn_data['Y_test'] = torch.tensor(sc.transform(Ydata[test_ind].reshape(-1,1)),  dtype=torch.float32)
     cnn_data['keys_test'] = Xkey[test_ind]
@@ -277,7 +281,7 @@ def load_data(latitude_range, longitude_range, Yr_list, max_pages=5,
     cnn_data['sc'] = sc
     cnn_data['all_months'] = all_months
     cnn_data['train_months'] = train_months 
-    cnn_data['test_months'] = test_months   
+    cnn_data['test_months'] = test_aligned   
     cnn_data['gt'] = soil_data 
     
     return kernel_data, cnn_data
