@@ -59,34 +59,77 @@ The following code blocks walk through a simple example of predicting the soil m
 
 First, import all necessary packages
 ```python
-from iswin import *
+import ISWiN
 ```
 **DOUBLE CHECK THIS IS CORRECT**
 
 ### 1. Load all datasets and package the data for training
-The `data_load` function is used to download and load all datasets (iNaturalist photos, precipitation records, and soil water content) for specified regions and dates. This function reshapes all data to the required input size and normalizes inputs for training. The datasets are split into train, validation, and test sets.
+The `load_data` function is used to download and load all datasets (iNaturalist photos, precipitation records, and soil water content) for specified regions and dates. This function reshapes all data to the required input size and normalizes inputs for training. The datasets are split into train and test sets. The data is formatted for both the kernel regression (precipitation -> soil water) and the convolutional neural network model (iNaturalist -> soil water).  
 
 ```python
+from ISWiN.data_loader import load_data
+
 lat_range = [30.5, 31]      #latitude range
 long_range = [-100, -99.5]  #longitude range
 Yr_list = [2018]            #list of years
 max_pages = 100             #max number of pages to download (50 images per page)
 PHOTO_SHAPE = [224, 224]    #standardized shape for photos
+test_months = [3, 7]        #witheld test months
 
 ### Load and process the data ###
 
-images, photo_dir, time_ind = data_load(latitude_range = lat_range, 
-        longitude_range = long_range, Yr_list = Yr_list, 
-        max_pages = max_pages, 
-        shape = PHOTO_SHAPE) 
+kernel_data, cnn_data = data_load(latitude_range = lat_range, 
+    longitude_range = long_range, Yr_list = Yr_list,
+    max_pages = max_pages, shape = PHOTO_SHAPE, 
+    test_months = test_months ) 
 ```
-*UPDATE LATER*
 
-### 2. Training the Model
-*UPDATE LATER*
+### 2. Training and Evaluating the Kernel Regression Model
+The kernel regression model in `src/ISWiN/regression.py` maps monthly precipitation averages to soil water content. The model is trained and then evaluated on both the training and test datasets with the following code
 
-### 3. Evaluating Model Performance
-*UPDATE LATER*
+```python
+from ISWiN.regression import kernel_regression
+from ISWiN.data_loader import load_data
+
+# Specify the region and years
+lat_range = [36,37]
+long_range = [-98,-97]
+Yr = [2023, 2024]
+#Specify test months to be witheld from training
+test_months = [3, 7, 21]
+
+kernel_data, cnn_data = load_data(latitude_range = lat_range, longitude_range = long_range, Yr_list = Yr, max_pages = 1, test_months = test_months)
+
+
+kernel_regression(kernel_data = kernel_data, latitude_range = lat_range, longitude_range = long_range, Yr_list = Yr)
+```
+The results (.npy) and the figures (.png) are saved to the folder `results/`.
+
+### 3. Training and Evaluating the Convolutional Neural Network (CNN) 
+The convolutional  model in `src/ISWiN/model.py` maps iNaturalist photos grouped by month to soil water content. The model is trained and then evaluated on both the training and test datasets with the following code
+
+```python
+from ISWiN.model import train_cnn, predict_cnn
+from ISWiN.data_loader import load_data
+
+# Specify the region and years
+lat_range = [36,37]
+long_range = [-98,-97]
+Yr = [2024]
+
+#Specify test months to be witheld from training
+test_months = [3, 7]
+
+kernel_data, cnn_data = load_data(latitude_range=lat_range, longitude_range=long_range, 
+Yr_list=Yr, max_pages = 50, test_months=[3,7])
+
+model, loss_array = train_cnn(cnn_data, num_epochs=2000)
+
+predict_cnn(model, cnn_data, latitude_range=lat_range, longitude_range=long_range, 
+Yr_list=Yr,)
+```
+The results (.npy) and the figures (.png) are saved to the folder `results/`.
+
 
 ### (Optional) Download the iNaturalist Dataset
 This section is intended for users only interested in downloading the iNaturalist photos. 
