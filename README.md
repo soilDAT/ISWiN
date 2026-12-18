@@ -59,7 +59,7 @@ The following code blocks walk through a simple example of predicting the soil m
 
 First, import all necessary packages
 ```python
-from iswin import *
+from ISWiN import *
 ```
 **DOUBLE CHECK THIS IS CORRECT**
 
