@@ -1,3 +1,5 @@
+"""Download ARM soil data."""
+
 import json
 import os
 
