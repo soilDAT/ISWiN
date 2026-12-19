@@ -1,3 +1,6 @@
+
+"""Train kernel regression model to predict soil moisture from precipitation."""
+
 import os
 
 import matplotlib.pyplot as plt

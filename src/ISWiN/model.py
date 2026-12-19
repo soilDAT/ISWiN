@@ -1,3 +1,6 @@
+
+"""Define the CNN_iNaturalist model as a class and train the model."""
+
 import os
 
 import matplotlib.pyplot as plt
@@ -11,6 +14,8 @@ from ISWiN.data_loader import load_data
 
 
 class CNN_iNatrualist(nn.Module):
+    """CNN model for iNaturalist to soil moisture predictions."""
+
     def __init__(self, in_channels, num_classes):
         """Initialize simple Convolutional Neural Network.
 

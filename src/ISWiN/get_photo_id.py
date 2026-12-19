@@ -1,6 +1,5 @@
 
-"""Get photo IDs for a subset of the open iNaturalist dataset according to
-latitude, longitude, and time period of interest.
+"""Get photo IDs for a subset of the open iNaturalist dataset according to latitude, longitude, and time period of interest.
 
 Module contains the get_photo_id function which takes in the spatial and 
 temporal range to subset over, and returns a pandas array containing 
@@ -13,9 +12,10 @@ from pyinaturalist import *
 
 
 def get_photo_id(latitude_range,longitude_range,Yr_list, max_pages = 100):
-    """Get IDs for a subset of the open iNaturalist dataset according to
-    latitude, longitude, and time period of interest.
+    """Get identification information for iNaturalist photos.
 
+    Get IDs for a subset of the open iNaturalist dataset according to
+    latitude, longitude, and time period of interest.
     Takes in the spatial and temporal range to subset over, and returns a
     pandas array containing observation id number, photo id number, and photo file extension.
 
