@@ -12,8 +12,7 @@ from ISWiN.data_loader import load_data
 
 class CNN_iNatrualist(nn.Module):
     def __init__(self, in_channels, num_classes):
-
-        """Simple Convolutional Neural Network
+        """Initialize simple Convolutional Neural Network.
 
         CNN model used to predict soil moisture content from iNat photos.
         Adapted from https://www.datacamp.com/tutorial/pytorch-cnn-tutorial
@@ -35,7 +34,7 @@ class CNN_iNatrualist(nn.Module):
         self.fc1 = nn.Linear(16 * 7 * 7, num_classes)
 
     def forward(self, x):
-        """ Foward pass.
+        """Foward pass.
 
         Define the forward pass of the CNN.
 
@@ -57,7 +56,7 @@ class CNN_iNatrualist(nn.Module):
 
 
 def train_cnn(cnn_data, num_epochs=100):
-    """ Trains CNN to predict soil moisture content
+    """Trains CNN to predict soil moisture content.
 
     Loads tensors of inputs (images) and ouputs (soil moisture level) into a batched dataloader.
     Default batch size is 32. Dataset is shuffled.
@@ -132,7 +131,6 @@ def predict_cnn(model, cnn_data, latitude_range, longitude_range, Yr_list):
     test_pred_arr: array_like
         predicted testing soil moisture levels
     """
-
     # ----------------- Load the datasets -----------------
     train_data = TensorDataset(cnn_data['X_train'], cnn_data['Y_train'])
     train_loader = DataLoader(train_data, batch_size = 16, shuffle = False)

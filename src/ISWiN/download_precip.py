@@ -25,7 +25,6 @@ def get_precip(years=YEARS_DEFAULT, area=AREA_DEFAULT, data_dir=None):
     dir_str : str
     String containing the folder path
     """
-
     if any(np.diff(sorted(years)) != 1):
         raise ValueError("The list of years to be consecutive. (e.g. [2017, 2015, 2016] ok, but [2017, 2015] not)")
     

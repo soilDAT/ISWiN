@@ -75,7 +75,7 @@ def sort_photos(id_list, images, Yr_list, shape= PHOTO_SHAPE):
         Defaults to PHOTO_SHAPE (224x224). 
         Two-dimensional array specifying dimensions of photos. 
 
-    Returns 
+    Returns
     -------
     photos (dict):
         dictionary with photos for each month 

@@ -23,7 +23,6 @@ def load_arm(filename="ARM_SGP_soilmoisture.csv", data_dir=None):
     arm_simple_df : data frame
         dataframe containing the soil moisture data.
     """
-
     # load data from soil_data directory within project, unless other directory is specified
     if data_dir is None:
         data_dir = "soil_data"

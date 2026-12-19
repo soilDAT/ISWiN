@@ -1,5 +1,10 @@
-"""get IDs for a subset of the open iNaturalist dataset according to
+
+"""Get photo IDs for a subset of the open iNaturalist dataset according to
 latitude, longitude, and time period of interest.
+
+Module contains the get_photo_id function which takes in the spatial and 
+temporal range to subset over, and returns a pandas array containing 
+observation id number, photo id number, and photo file extension
 """
 
 import numpy as np
@@ -11,8 +16,8 @@ def get_photo_id(latitude_range,longitude_range,Yr_list, max_pages = 100):
     """Get IDs for a subset of the open iNaturalist dataset according to
     latitude, longitude, and time period of interest.
 
-    takes in the spatial and temporal range to subset over, and returns a
-    pandas array containing observation id number, photo id number, and photo file extension
+    Takes in the spatial and temporal range to subset over, and returns a
+    pandas array containing observation id number, photo id number, and photo file extension.
 
     Parameters
     ----------
@@ -35,9 +40,7 @@ def get_photo_id(latitude_range,longitude_range,Yr_list, max_pages = 100):
             - obs_id : observation ID
             - photo_id : photo ID
             - extension : photo file extension (e.g. .jpg)
-
     """
-    # TODO add input tests to this function
     if len(latitude_range) != 2:
         raise ValueError("Latitude bounds must be two increasing values")
     else:
