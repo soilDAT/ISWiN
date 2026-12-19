@@ -29,7 +29,7 @@ Clone the repository from GitHub by running the following command in terminal
 git clone git@github.com:soilDAT/ISWiN.git
 ```
 
-This repository includes an `environment.yaml` file, which specifies all required packages and versions to be installed by either pip or conda. To create a conda environment according to these specifications, run the follwoing commands from the project root (ISWiN/): 
+This repository includes an `environment.yaml` file, which specifies all required packages and versions to be installed by either pip or conda. To create a conda environment according to these specifications, run the following commands from the project root (ISWiN/): 
 
 ```bash
 conda env create -f environment.yaml
@@ -43,7 +43,7 @@ conda remove env-iswin --all
 
 After the virtual environment is activated, from the top level of the resposity, run 
 ```bash
-pip install --no-deps -e
+pip install --no-deps -e .
 ```
 to install the package. The flag `--no-deps` installs the package without installing its dependencies and `-e` installs the package as an editable install. 
 
@@ -78,7 +78,7 @@ test_months = [3, 7]        #witheld test months
 
 ### Load and process the data ###
 
-kernel_data, cnn_data = data_load(latitude_range = lat_range, 
+kernel_data, cnn_data = load_data(latitude_range = lat_range, 
     longitude_range = long_range, Yr_list = Yr_list,
     max_pages = max_pages, shape = PHOTO_SHAPE, 
     test_months = test_months ) 
@@ -171,16 +171,31 @@ The full list of candidate components is labelled in GitHub Issues, with an addi
 This repository contains the final project for the Unversity of Washington course *Software Development For Data Scientists (CSE583)*. The contributors are listed below:
 
 - Adity Rani (Department of Information Management): 
-    - [insert blurb about specific contribution]
+    - Design: five user stories; group discussion on use cases and constitution
+    - Code: edited and wrote many docstrings to Numpy style guidelines, addressed many ruff style errors 
+    - Tests: four tests in `test_get_photo_id.py`
+    - Other: dependencies in `environment.yaml` and `pyproject.toml`, 
 - Amy Rude (Department of Applied Mathematics): 
-    - Contributed to the design (user stories, use cases, components) and coded the model (data_loader, regression, and model.py)
+    - Design: eight user stories; group discussion on use cases and constitution 
+    - Code: `data_loader.py`, `regression.py`, and `model.py`
+    - Tests: `test_data_loader.py`
+    - Other: wrote majority of `README.md`
 - Caleb Fried (Department of Atmospheric and Climate Science): 
-    - [insert blurb about specific contribution]
-- Lila Perkins (Department of Applied Mathematics): 
-    - [insert blurb about specific contribution]
+    - Design: ten user stories; group discussion on use cases and constitution; wrote majority of GitHub issues on Use Case 1 (and its System Responsabilities), and Candidate Components for Use Cases 1 and 2.
+    - Code: `download_photos.py`, `get_photo_id.py`, and first draft of `download_precip.py`
+    - Tests: four tests in `test_get_photo_id.py`
+    - Other: found all datasets
+- Lila Perkins (Department of Applied Mathematics):
+    - Design: seven user stories; group discussion on use cases and constitution; wrote majority of GitHub issues on Use Case 2 and 3 (and their System Responsibilities) and for Candidate Components for Use Case 3.
+    - Code: `download_arm_data.py` and second draft of `download_precip.py`
+    - Tests: `test_download_precip.py` and `test_download_photos.py`
+    - Other: implemented the continuous integration
 
 ## Generative AI Statement
-Our group collectively decided not to use generative AI for any structural part of this assignment. The Google search AI overview was used for some syntax help when coding up the data loading functions and for understanding errors.   
+Our group collectively decided not to use generative AI for any structural part of this assignment. The Google search AI overview was used for some syntax help when coding up the data loading functions and for understanding errors. Specific instances are listed below:
+    - Google AI overview was used to help implement `parallel` to download the iNaturalist photos from AWS. 
+    - AI was used to learn about kernel ridge regression, CNN, RNN, and using API with the iNaturalist website by team members who were not the leading these components.
+    - Google AI overview was used for understanding errors when implementing `tmp_path` in the test files. 
 
 
 
@@ -198,46 +213,47 @@ Silber, Israel, et al. "Synthesis of ARM User Facility Surface Rainfall Datasets
   - [X] finish `data_load` docstring
   - [X] put the last four lines into a `if __main__` statment
   - [X] put data into format for `model.py`
-- [ ] `download_photos.py` 
+- [X] `download_photos.py` 
   - [X] save data into a `./data/` directory instead of to the user's home directory (if possible)
-  - [ ] add a cleanup function to delete photos after they are used
+  - [ ] (optional) add a cleanup function to delete photos after they are used
   - [X] remove (?) `f1.closed` (this is a ruff linter issue but not entirely sure how we go about fixing it) <- made it into a raise error statement (should make a test for it now though)
-- [ ] `download_precip.py` 
+- [X] `download_precip.py` 
   - [X] add docstring
   - [X] add inputs to the `get_precip` function
-  - [ ] fix API key 
+  - [ ] (optional) fix API key 
   - [X] add a `data_dir` input (this is if we add a way to not save the photos in the user home directory)
 - [X] `get_photo_id.py`
   - [X] change from ISWiN... import * to from ISWiN... import function (for style reasons)
   - [X] remove TODO add input tests to the `get_photo_id` function
   - [X] delete `client = iNatClient()` (this is a ruff linter issue)
-- [ ] `model.py`
+- [X] `model.py`
   - [X] write rnn for precip 
     - [X] add docstring
   - [X] write write cnn for photos
     - [X] add docstring
-  - [ ] combine precip and photos
+  - [ ] (bonus) combine precip and photos
 - [ ] NEW components (in importance order)
   - [X] `download_arm_data.py`
-  - [ ] `eval_model.py`
-- [ ] TEST
+  - [ ] (extension for use case 3) `eval_model.py` for evaluating model performance
+- [X] TEST
   - [X] send downloaded photos for test to a `tmp_path` directory with pytest instead of the users home dir
   - [X] add `test_get_photo_id_checks.py` into `test_get_photo_id.py` (one test file per code file) (DO NOT DO THIS UNTIL THEY GRADE HW3)
-  - [ ] `test_data_loader.py`
+  - [X] `test_data_loader.py`
     - [X] change from ISWiN... import * to from ISWiN... import function (for style reasons)
   - [X] need to add tests to `test_download_precip.py`
-  - [ ] test files for `model.py`, `regression.py`, `download_arm_data.py`
-- [ ] administrative (?) files
-  - [ ] `pyproject.toml`
+  - [ ] (extension for full test coverage) test files for `model.py`, `regression.py`, `download_arm_data.py`
+- [X] administrative files
+  - [X] `pyproject.toml`
       - [X] update dependencies (should be same as pkgs in `environment.yaml`)
-  - [ ] `environment.yaml`
+  - [X] `environment.yaml`
     - [X] add `pillow` (used in `data_loader`)
-  - [ ] `testsuite.yaml`
-  - [ ] `.gitignore`
+  - [X] `testsuite.yaml`
+      - [X] ruff linter with docstring option 
+  - [X] `.gitignore`
       - [X] add `test/data` <- don't need this anymore because we can user `tmp_path` from pytest
-  - [ ] when we are "finished", we need to try and load/run the package in a new blank environment
-- [ ] DESIGN
-  - [ ] need to finish/check `consitution.md`
+  - [X] when we are "finished", we need to try and load/run the package in a new blank environment
+- [X] DESIGN
+  - [X] need to finish/check `consitution.md`
   - [X] finish candidate components in issues
     - [X] issue #31 (export soil moisture) 
       - whole thing
