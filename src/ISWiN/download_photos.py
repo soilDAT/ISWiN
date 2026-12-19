@@ -13,18 +13,19 @@ def get_photos(id_list, data_dir=None):
 
     Parameters
     ----------
-    id_list : pandas DataFrame
-         Data array from get_photo_id.py containing the following metadata (columns):
-            - obs_id : observation ID
-            - photo_id : photo ID
-            - extension : photo file extension (e.g. .jpg)
+    id_list : DataFrame
+        Data array from get_photo_id.py containing the following metadata (columns):
+        - obs_id : observation ID
+        - photo_id : photo ID
+        - extension : photo file extension (e.g. .jpg)
     data_dir : string, optional
-            the path to the directory the user wants to store their data at
-            if no data_dir is inputed then defaults to saving in the ./data/photos folder
+        the path to the directory the user wants to store their data at
+        if no data_dir is inputed then defaults to saving in the ./data/photos folder
 
     Returns
     -------
-    dir_str : string containing the folder path
+    dir_str : string
+        String containing the folder path
     """
     num_photos = len(id_list)
                          

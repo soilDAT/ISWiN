@@ -16,12 +16,15 @@ def get_photo_id(latitude_range,longitude_range,Yr_list, max_pages = 100):
 
     Parameters
     ----------
-    latitude_range : list of two int or floats
-        latitude bounds for observations.
-    longitude_range : list of two int or floats
-        longitude bounds for observations.
-    Yr_list : list of int or floats
-        list of years for included observations
+    latitude_range : array_like
+        List of two int or floats.
+        Latitude bounds for observations.
+    longitude_range : array_like
+        List of two int or floats
+        Longitude bounds for observations.
+    Yr_list : array_like
+        List of int or floats
+        List of years for included observations
     max_pages : int
         Maximum number of pages to retrieve. Default is 100
 

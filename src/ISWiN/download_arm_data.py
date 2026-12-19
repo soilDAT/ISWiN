@@ -9,12 +9,19 @@ def load_arm(filename="ARM_SGP_soilmoisture.csv", data_dir=None):
     Load ARM soil moisture data and average by month.
 
     Parameters
-        filename : string
+    ----------
+    filename : string
+        File name for soil moisture data. 
+        Defaults to ARM_SGP_soilmoisture.csv
 
-        data_dir : string
+    data_dir : string
+        Optional. Specify directory to where the soil data is saved. 
+        Defaults to `soil_data/`
 
     Returns
-        arm_simple_df : pandas data frame
+    -------
+    arm_simple_df : data frame
+        dataframe containing the soil moisture data.
     """
 
     # load data from soil_data directory within project, unless other directory is specified

@@ -12,15 +12,18 @@ def get_precip(years=YEARS_DEFAULT, area=AREA_DEFAULT, data_dir=None):
 
     Parameters
     ----------
-    years : list of years 
-            can be unordered but must be continuous
-    area : list with north west south east coordinates (max lat, min lon, min lat, max lon)
-    data_dir : string of the path to the directory the user wants to store their data at
-                if no data_dir is inputed then defaults to saving in the /data/photos folder
+    years : array_like 
+        List of years. can be unordered but must be continuous
+    area : array_like 
+        List with north west south east coordinates (max lat, min lon, min lat, max lon)
+    data_dir : str
+        string of the path to the directory the user wants to store their data at
+        if no data_dir is inputed then defaults to saving in the /data/photos folder
 
     Returns
     -------
-    dir_str : string containing the folder path
+    dir_str : str
+    String containing the folder path
     """
 
     if any(np.diff(sorted(years)) != 1):
