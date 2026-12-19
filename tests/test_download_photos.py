@@ -1,3 +1,5 @@
+
+"""Tests for download_photos.py."""
 import os
 
 import pandas as pd
@@ -16,22 +18,22 @@ sea2026_test_df = pd.DataFrame({'obs_id': [419574298],
                                  'extension': ['jpg']})
 
 def test_smoke(tmp_path):
-    """
+    """Smoke Test.
+
     author: lilaperkins
     reviewer: amysrude
     category: smoke test.
-
     calls get_photos on a single known photo 
     passes if function runs without errors
     """
     get_photos(texas1971_test_df, data_dir=str(tmp_path))
 
 def test_one_shot(tmp_path):
-    """
+    """One Shot Test.
+
     author: lilaperkins
     reviewer: amysrude
     category: one shot test.
-
     calls get_photos on a single known photo (Texas 1971)
     passes if the output matches the expected output
         1. a photo titled '349461270.jpg' in the home/.../iNAT_photos_[time] folder 
@@ -58,11 +60,11 @@ def test_one_shot(tmp_path):
 
 
 def test_edge_test(tmp_path):
-    """
+    """Edge test.
+
     author: lilaperkins
     reviewer: amysrude
     category: edge test.
-
     calls get_photos with an empty data frame
     passes if it raises a LookupError with the correct message
     """
@@ -74,12 +76,11 @@ def test_edge_test(tmp_path):
 
 
 def test_pattern(tmp_path):
-    """
+    """Pattern Test.
+
     author: lilaperkins
     reviewer: amysrude
     category: pattern test. 
-
-
     As we increase the length of id_list input to get_photos, 
     the number of photos in the 'home/.../iNAT_photos_[time]' folder is non-decreasing.
     """
