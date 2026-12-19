@@ -1,0 +1,1 @@
+"""ISWiN is a model that predicts soil water content from iNaturalist photos and precipitation records."""

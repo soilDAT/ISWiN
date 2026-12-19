@@ -1,19 +1,21 @@
+
 """
-Download photos from the aws hosted iNaturalist open dataset to 
-a unique directory on the user's local machine given a list of photo_ids.
+Download photos from the aws hosted iNaturalist.
 
 Module contains the get_photos function which downloads photos from aws 
 hosted iNaturalist to a unique directory on user's computer.
 """
-
 
 import datetime
 import os
 
 
 def get_photos(id_list, data_dir=None):
-    """Download photos from the aws hosted iNaturalist open dataset to
-    a unique directory on the user's local machine given a list of photo_ids.
+    """
+    Download photos from the aws hosted iNaturalist.
+     
+    Gets photos from iNaturalist open dataset and downloads them 
+    to a unique directory on the user's local machine given a list of photo_ids.
 
     Parameters
     ----------

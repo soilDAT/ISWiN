@@ -1,3 +1,13 @@
+
+"""
+Download monthly averaged total precipitation data.
+
+Module contains the get_precip function which downloads 
+monthly averaged ERA5-Land total precipitation data for 
+the specified years and geographic area.
+
+"""
+
 import os
 
 import cdsapi

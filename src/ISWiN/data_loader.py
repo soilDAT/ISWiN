@@ -1,3 +1,6 @@
+"""Load, compile, and format data for model testing and training."""
+
+
 import os
 
 import matplotlib.pyplot as plt
