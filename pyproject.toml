@@ -3,7 +3,7 @@ requires = ["setuptools>=64.0","wheel", "setuptools_scm>=8.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "iswin"
+name = "ISWiN"
 dynamic = ["version"]
 authors = [
     {name="Caleb Fried", email="cbfried@uw.edu"},
