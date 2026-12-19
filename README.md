@@ -200,9 +200,15 @@ Our group collectively decided not to use generative AI for any structural part 
 
 
 ## Citations
+iNaturalist Licensed Observation Images was accessed on 12/18/2026 from https://registry.opendata.aws/inaturalist-open-data.
+
+Atmospheric Radiation Measurement (ARM) user facility. 2016. Soil Temperature and Moisture Profiles (STAMP), 2016-02-22 to 2026-12-13, Southern Great Plains (SGP) Lamont, OK (Extended and Co-located with C1) (E13). Compiled by J. Kyrouac, D. Cook, B. Ermold, S. Pal, R. Sullivan and E. Keeler. ARM Data Center. Data set accessed 2026-12-16 at http://dx.doi.org/10.5439/1238260.
+
+Copernicus Climate Change Service (2022): ERA5-Land monthly averaged data from 1950 to present. Copernicus Climate Change Service (C3S) Climate Data Store (CDS). DOI: 10.24381/cds.68d2bb30 (Accessed on 16-12-2026)
+
 Silber, Israel, et al. "Synthesis of ARM User Facility Surface Rainfall Datasets to Construct a Best Estimate Value Added Product (PrecipBE)." Atmospheric Measurement Techniques 19.2 (2026): 485-506.
 
-
+O. Tange (2018): GNU Parallel 2018, March 2018, ISBN 9781387509881, DOI: https://doi.org/10.5281/zenodo.1146014
 
 ## Status
 
