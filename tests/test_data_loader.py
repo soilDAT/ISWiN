@@ -1,3 +1,5 @@
+
+"""Tests for data_loader.py."""
 import numpy as np
 import pytest
 
@@ -5,7 +7,8 @@ from ISWiN.data_loader import load_data
 
 
 def test_data_loader_smoke(tmp_path):
-    """
+    """Smoke test.
+
     author: amysrude
     reviewer: lilaperkins
     category: smoke test.
@@ -17,11 +20,11 @@ def test_data_loader_smoke(tmp_path):
 
 
 def test_data_loader_edge_case(tmp_path):
-    """
+    """Edge case.
+
     author: amysrude
     reviewer: lilaperkins
-    category: edge case
-    
+    category: edge case.
     description: this edge case tests the reshape_photo function. 
     If the shape dimensions are negative, it should raise an error.
     """
@@ -34,10 +37,11 @@ def test_data_loader_edge_case(tmp_path):
 
 
 def test_data_loader_one_shot(tmp_path):
-    """
+    """One shot.
+
     author: amysrude
     reviewer: lilaperkins
-    category: one shot test
+    category: one shot test.
     description: The correct_time array was manually computed for the specified ranges. 
         This test compares the output of the sort_time() function to make sure that it correctly sorts the dates in chronological order. 
     """
@@ -51,10 +55,11 @@ def test_data_loader_one_shot(tmp_path):
     
     
 def test_data_loader_pattern(tmp_path):
-    """
+    """Pattern test.
+
     author: amysrude
     reviewer: lilaperkins
-    category: pattern test
+    category: pattern test.
     description: as the longitude range grows, the len of images should grow until it saturates at 50*max_pages.
     """
     lat_range = [29,30]
