@@ -173,7 +173,7 @@ This repository contains the final project for the Unversity of Washington cours
 - Adity Rani (Department of Information Management): 
     - [insert blurb about specific contribution]
 - Amy Rude (Department of Applied Mathematics): 
-    - [insert blurb about specific contribution]
+    - Contributed to the design (user stories, use cases, components) and coded the model (data_loader, regression, and model.py)
 - Caleb Fried (Department of Atmospheric and Climate Science): 
     - [insert blurb about specific contribution]
 - Lila Perkins (Department of Applied Mathematics): 
