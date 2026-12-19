@@ -61,7 +61,7 @@ First, import all necessary packages
 ```python
 import ISWiN
 ```
-**DOUBLE CHECK THIS IS CORRECT**
+**CHECK : this is how it works**
 
 ### 1. Load all datasets and package the data for training
 The `load_data` function is used to download and load all datasets (iNaturalist photos, precipitation records, and soil water content) for specified regions and dates. This function reshapes all data to the required input size and normalizes inputs for training. The datasets are split into train and test sets. The data is formatted for both the kernel regression (precipitation -> soil water) and the convolutional neural network model (iNaturalist -> soil water).  
@@ -98,10 +98,12 @@ Yr = [2023, 2024]
 #Specify test months to be witheld from training
 test_months = [3, 7, 21]
 
-kernel_data, cnn_data = load_data(latitude_range = lat_range, longitude_range = long_range, Yr_list = Yr, max_pages = 1, test_months = test_months)
+kernel_data, cnn_data = load_data(latitude_range = lat_range, longitude_range = long_range, 
+                                    Yr_list = Yr, max_pages = 1, test_months = test_months)
 
 
-kernel_regression(kernel_data = kernel_data, latitude_range = lat_range, longitude_range = long_range, Yr_list = Yr)
+kernel_regression(kernel_data = kernel_data, latitude_range = lat_range, 
+                    longitude_range = long_range, Yr_list = Yr)
 ```
 The results (.npy) and the figures (.png) are saved to the folder `results/`.
 
