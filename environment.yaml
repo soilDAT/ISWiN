@@ -15,7 +15,7 @@ dependencies:
 - pillow
 - xarray
 - netCDF4
-- torch
+- pytorch
 - pip:
   - cdsapi
   - awscli
